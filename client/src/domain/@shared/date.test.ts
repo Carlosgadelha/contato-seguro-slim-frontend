@@ -33,3 +33,14 @@ describe('date', () => {
         expect(isFutureDate(dayjs())).toBe(false);
     });
 });
+
+describe('locale pt-BR', () => {
+    it('ativa o dayjs em pt-br sem mudar o formato enviado à API', async () => {
+        await import('./locale');
+
+        expect(dayjs.locale()).toBe('pt-br');
+        expect(fromApiDate('1990-03-15').format('MMMM')).toBe('março');
+        expect(toApiDate(fromApiDate('1990-03-15'))).toBe('1990-03-15');
+        expect(formatDate('1990-03-15')).toBe('15/03/1990');
+    });
+});

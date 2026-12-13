@@ -70,4 +70,13 @@ describe('PersonFields', () => {
 
         expect(input).toHaveValue('529.982.247-25');
     });
+
+    it('abre o calendário da data de nascimento em português', async () => {
+        const user = userEvent.setup();
+        renderWithApp(<Harness />);
+
+        await user.click(screen.getByPlaceholderText('DD/MM/AAAA'));
+
+        expect(await screen.findByText('Hoje')).toBeInTheDocument();
+    });
 });

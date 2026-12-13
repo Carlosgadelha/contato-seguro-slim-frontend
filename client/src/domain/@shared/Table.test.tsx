@@ -24,6 +24,7 @@ describe('Table', () => {
     it('mostra "Não há dados" quando vazio', () => {
         renderWithApp(<Table columns={columns} dataSource={[]} />);
 
-        expect(screen.getByText('Não há dados')).toBeInTheDocument();
+        // Com o locale pt-BR, o ícone do Empty também traz "Não há dados" no <title>.
+        expect(screen.getByText('Não há dados', { selector: '.ant-empty-description' })).toBeInTheDocument();
     });
 });
