@@ -3,11 +3,16 @@ import { Fragment } from 'react';
 import { DatePicker, Form, Input } from 'antd';
 
 import { DATE_DISPLAY_FORMAT, isFutureDate } from '@domain/@shared/date';
-import { formatCpf, isValidCpf } from '@domain/@shared/document';
+import { formatCpf, isValidCpf, onlyDigits } from '@domain/@shared/document';
 
 import type { PersonFormValues } from '../person.mapper';
 
-export function PersonFields() {
+type Props = {
+    /** CPF já salvo (só dígitos), na edição: se inalterado, exige apenas 11 dígitos (cadastros legados). */
+    originalCpf?: string;
+};
+
+export function PersonFields({ originalCpf }: Props) {
     return (
         <Fragment>
             <Form.Item<PersonFormValues>
@@ -25,10 +30,21 @@ export function PersonFields() {
                 rules={[
                     { required: true, message: 'Por favor, digite um CPF.' },
                     {
-                        validator: (_, value) =>
-                            !value || isValidCpf(value)
+                        validator: (_, value) => {
+                            if (!value) return Promise.resolve();
+
+                            const digits = onlyDigits(value);
+
+                            // CPF original inalterado: valida só o tamanho (seeds/legado podem ter dígitos verificadores inválidos).
+                            if (originalCpf !== undefined && digits === originalCpf)
+                                return digits.length === 11
+                                    ? Promise.resolve()
+                                    : Promise.reject(new Error('O CPF deve conter 11 dígitos.'));
+
+                            return isValidCpf(value)
                                 ? Promise.resolve()
-                                : Promise.reject(new Error('Informe um CPF válido.')),
+                                : Promise.reject(new Error('Informe um CPF válido.'));
+                        },
                     },
                 ]}
             >

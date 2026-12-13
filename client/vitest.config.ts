@@ -1,3 +1,6 @@
+// Fuso fixo para tornar determinísticos os testes de data.
+process.env.TZ = 'America/Sao_Paulo';
+
 import tsconfigPaths from 'vite-tsconfig-paths';
 import { defineConfig } from 'vitest/config';
 

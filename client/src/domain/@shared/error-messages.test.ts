@@ -22,6 +22,10 @@ describe('error-messages', () => {
         expect(translateValidationMessage(undefined)).toBe('Verifique os dados informados.');
     });
 
+    it('não confunde chaves de protótipo com descrições conhecidas', () => {
+        expect(translateValidationMessage('constructor')).toBe('Verifique os dados informados.');
+    });
+
     it('usa genéricos para 400/404/409 e para status sem error', () => {
         expect(translateServiceError({ statusCode: 404, error: { type: 'N', description: 'Record not found' } })).toBe('O registro não foi encontrado. Ele pode ter sido removido.');
         expect(translateServiceError({ statusCode: 500 })).toBe('Ocorreu um erro interno. Tente novamente mais tarde.');

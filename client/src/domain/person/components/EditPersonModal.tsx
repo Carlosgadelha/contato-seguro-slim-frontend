@@ -66,7 +66,7 @@ export function EditPersonModal() {
                 autoComplete="off"
                 initialValues={toPersonFormValues(person)}
             >
-                <PersonFields />
+                <PersonFields originalCpf={person.cpf} />
             </Form>
         </Modal>
     );

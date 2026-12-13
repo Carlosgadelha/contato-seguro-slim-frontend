@@ -7,6 +7,7 @@ export type RenderSiderProps = {
     onCollapse: NonNullable<AntdSiderProps['onCollapse']>,
     isMobile: boolean,
     onBreakpoint: (broken: boolean) => void,
+    onNavigate: () => void,
 };
 
 type Props = {
@@ -26,6 +27,12 @@ export function Root({ sider, content }: Props) {
             setCollapsed(true);
     };
 
+    // No mobile, o menu é recolhido após escolher um item.
+    const handleNavigate = () => {
+        if (isMobile)
+            setCollapsed(true);
+    };
+
     return (
         <AntdLayout style={{ minHeight: '100vh' }} hasSider>
             {sider({
@@ -33,6 +40,7 @@ export function Root({ sider, content }: Props) {
                 onCollapse: value => setCollapsed(value),
                 isMobile,
                 onBreakpoint: handleBreakpoint,
+                onNavigate: handleNavigate,
             })}
 
             {content()}

@@ -93,6 +93,6 @@ describe('Dashboard', () => {
         expect(await within(await screen.findByTestId('anonymity-card')).findByText('100%')).toBeInTheDocument();
         expect(within(screen.getByTestId('status-distribution')).getByText('Resolvido')).toBeInTheDocument();
         expect(await within(screen.getByTestId('recent-records')).findByText('Relato 2')).toBeInTheDocument();
-        expect(within(screen.getByTestId('recent-records')).getByText('02/01/2025')).toBeInTheDocument();
+        expect(within(screen.getByTestId('recent-records')).getByText('01/01/2025')).toBeInTheDocument();
     });
 });

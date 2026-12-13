@@ -34,7 +34,7 @@ const VALIDATION_MESSAGES: Record<string, string> = {
 
 export function translateValidationMessage(description?: string): string {
     if (description !== undefined) {
-        if (description in VALIDATION_MESSAGES)
+        if (Object.prototype.hasOwnProperty.call(VALIDATION_MESSAGES, description))
             return VALIDATION_MESSAGES[description];
 
         if (description.startsWith('Invalid status'))

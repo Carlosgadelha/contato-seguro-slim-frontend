@@ -1,7 +1,7 @@
 import dayjs from 'dayjs';
 import { describe, expect, it } from 'vitest';
 
-import { formatDate, fromApiDate, isFutureDate, toApiDate } from './date';
+import { formatDate, formatTimestamp, fromApiDate, isFutureDate, toApiDate } from './date';
 
 describe('date', () => {
     it('formata data da API para exibição', () => {
@@ -12,6 +12,16 @@ describe('date', () => {
         expect(formatDate(null)).toBe('—');
         expect(formatDate(undefined)).toBe('—');
         expect(formatDate('nada')).toBe('—');
+    });
+
+    it('formata timestamp ISO no fuso local', () => {
+        expect(formatTimestamp('2026-06-11T01:00:00.000000Z')).toBe('10/06/2026');
+    });
+
+    it('formatTimestamp devolve travessão para vazio ou inválido', () => {
+        expect(formatTimestamp(null)).toBe('—');
+        expect(formatTimestamp(undefined)).toBe('—');
+        expect(formatTimestamp('nada')).toBe('—');
     });
 
     it('converte ida e volta sem deslocamento de fuso', () => {

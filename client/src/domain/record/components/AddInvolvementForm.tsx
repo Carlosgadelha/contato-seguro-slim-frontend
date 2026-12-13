@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { App, Button, Form, Select } from 'antd';
 
 import { handleServiceError, hasServiceError } from '@domain/@shared/service.helper';
-import { normalizeSearch } from '@domain/@shared/text';
+import { matchesPersonSearch } from '@domain/person/filter-people';
 import { usePeopleContext } from '@domain/person/People.context';
 
 import { createInvolvement } from '../api/create-involvement.service';
@@ -55,8 +55,11 @@ export function AddInvolvementForm({ recordId, involvements, onCreated }: Props)
                     loading={isLoading}
                     placeholder="Selecione uma pessoa"
                     options={options}
-                    filterOption={(input, option) =>
-                        normalizeSearch(String(option?.label ?? '')).includes(normalizeSearch(input))}
+                    filterOption={(input, option) => {
+                        const person = people.find(item => item.id === option?.value);
+
+                        return person !== undefined && matchesPersonSearch(person, input);
+                    }}
                 />
             </Form.Item>
 

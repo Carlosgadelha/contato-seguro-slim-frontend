@@ -95,7 +95,7 @@ describe('handleServiceError', () => {
         const app = makeApp();
         const response: Service.ServerException = {
             statusCode: 409,
-            error: { type: 'CONFLICT', description: GENERIC_ERROR_MESSAGES[409] },
+            error: { type: 'CONFLICT', description: 'Some raw API message' },
         };
         const makeMessage = vi.fn().mockReturnValue(null);
 

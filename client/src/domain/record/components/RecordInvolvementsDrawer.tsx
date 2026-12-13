@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { Alert, App, Button, Drawer, Grid, Popconfirm, Space, type TableColumnsType, Tag, Typography } from 'antd';
+import { Alert, App, Button, Drawer, Grid, Popconfirm, Skeleton, Space, type TableColumnsType, Tag, Typography } from 'antd';
 
 import { formatCpf } from '@domain/@shared/document';
 import { handleServiceError, hasServiceError } from '@domain/@shared/service.helper';
@@ -90,6 +90,8 @@ export function RecordInvolvementsDrawer({ record, onClose }: Props) {
                         action={<Button size="small" onClick={refetch}>Tentar novamente</Button>}
                     />
                 )}
+
+                {!data && isLoading && !hasError && <Skeleton active />}
 
                 {data && !hasError && (
                     <>

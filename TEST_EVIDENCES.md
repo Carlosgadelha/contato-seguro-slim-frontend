@@ -7,7 +7,7 @@ Este documento reúne os 15 cenários de verificação manual da etapa de front-
 - Front-end: https://localhost:5100 (aceite o certificado autoassinado).
 - API: http://localhost:8080.
 - Menu lateral: Dashboard, Empresas, Pessoas, Relatos (rotas `/`, `/companies`, `/people`, `/records`).
-- Dados iniciais (seed de desenvolvimento): empresas "Vega Soluções S.A." (CNPJ `11.111.111/0001-91`) e "Rigel Serviços Ltda." (`22.222.222/0001-00`); três relatos; pessoas Ana Silva, Bruno Costa e Carla Mendes. Os CPFs do seed (por exemplo `123.456.789-01`) **não** têm dígitos verificadores válidos; por isso, ao editar uma pessoa do seed, use um CPF válido (ex.: `529.982.247-25` ou `111.444.777-35`).
+- Dados iniciais (seed de desenvolvimento): empresas "Vega Soluções S.A." (CNPJ `11.111.111/0001-91`) e "Rigel Serviços Ltda." (`22.222.222/0001-00`); três relatos; pessoas Ana Silva, Bruno Costa e Carla Mendes. Os CPFs do seed (por exemplo `123.456.789-01`) **não** têm dígitos verificadores válidos; mesmo assim, ao editar uma pessoa do seed, o CPF original é aceito se não for alterado (só um CPF novo passa pela validação completa).
 - CPFs válidos para teste: `529.982.247-25`, `111.444.777-35`. CPFs inválidos: `123.456.789-00` (dígitos errados) e `111.111.111-11` (sequência repetida).
 - Para provocar erros da API sem passar pela UI (cenários 10 e 11), use o Insomnia (ou `curl`) contra `http://localhost:8080`, com os mesmos recursos que a UI usa (`/people`, `/records`, `/companies` e `/records/{id}/involvements`). Onde o cenário pedir exclusão que a UI não oferece (pessoas não têm exclusão na UI), faça-a por `DELETE` direto na API.
 - Para o cenário 13, use o DevTools do navegador (aba Network, *throttling* e *Offline*) e pare o container da API.
@@ -90,10 +90,11 @@ Este documento reúne os 15 cenários de verificação manual da etapa de front-
 **O que foi testado:** busca local na listagem de pessoas, insensível a acentos e à máscara do CPF.
 
 **Passos:**
-1. Em `/people`, anote a URL atual.
-2. No campo "Buscar por nome ou CPF", digite `ana` e depois `mendes` (nomes em minúsculas). Se houver pessoa com acento no nome (ex.: `José`), busque também sem acento (`jose`).
-3. Limpe e digite um CPF com máscara (`529.982.247-25`) e depois sem máscara (`52998224725`).
-4. Observe a barra de endereço a cada busca.
+1. Em `/people`, cadastre uma pessoa com nome acentuado (ex.: `José Araújo`, CPF válido `111.444.777-35`) para ter um caso com acento.
+2. Anote a URL atual.
+3. No campo "Buscar por nome ou CPF", digite `ana` e depois `mendes` (nomes em minúsculas). Se houver pessoa com acento no nome (ex.: `José`), busque também sem acento (`jose`).
+4. Limpe e digite um CPF com máscara (`529.982.247-25`) e depois sem máscara (`52998224725`).
+5. Observe a barra de endereço a cada busca.
 
 **Resultado esperado:** a tabela filtra imediatamente por nome (sem diferenciar maiúsculas/acentos) e por CPF, com ou sem máscara. A URL permanece `/people`, sem parâmetros de consulta. Ao limpar o campo, todas as pessoas voltam.
 
@@ -112,8 +113,9 @@ Este documento reúne os 15 cenários de verificação manual da etapa de front-
 2. Confira que a data exibida é `15/03/1990`.
 3. Altere apenas o nome (ex.: `Daniela Rocha Lima`), mantendo o CPF, e confirme.
 4. Reabra a edição.
+5. Edite uma pessoa do seed (ex.: Ana Silva), alterando apenas o e-mail e mantendo o CPF original, e confirme.
 
-**Resultado esperado:** a edição é salva sem erro de CPF duplicado; o novo nome aparece na tabela; a data de nascimento continua `15/03/1990` (não vira 14/03 nem 16/03).
+**Resultado esperado:** editar uma pessoa do seed alterando só o e-mail deve funcionar (o CPF original, mesmo com dígitos verificadores inválidos, é aceito se não for alterado; um CPF alterado continua sendo validado por completo). A edição é salva sem erro de CPF duplicado; o novo nome aparece na tabela; a data de nascimento continua `15/03/1990` (não vira 14/03 nem 16/03).
 
 **Resultado obtido:**
 
@@ -286,7 +288,7 @@ Executados em `client/` (Node 22, `source ~/.nvm/nvm.sh && nvm use 22`):
 
 | Comando | Resultado observado |
 | --- | --- |
-| `npm test` | 23 arquivos de teste, 82 testes, todos passando |
+| `npm test` | 23 arquivos de teste, 94 testes, todos passando |
 | `npm run build` | build concluído com sucesso (apenas o aviso padrão do Vite sobre chunk maior que 500 kB) |
 | `npm run lint` | 0 erros e 0 avisos |
 

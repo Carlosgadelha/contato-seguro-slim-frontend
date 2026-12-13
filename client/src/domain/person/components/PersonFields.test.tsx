@@ -7,10 +7,10 @@ import { describe, expect, it } from 'vitest';
 import { renderWithApp } from '../../../test/render';
 import { PersonFields } from './PersonFields';
 
-function Harness() {
+function Harness({ originalCpf, initialCpf }: { originalCpf?: string; initialCpf?: string }) {
     return (
-        <Form layout="vertical">
-            <PersonFields />
+        <Form layout="vertical" initialValues={initialCpf ? { cpf: initialCpf } : undefined}>
+            <PersonFields originalCpf={originalCpf} />
             <Button htmlType="submit">Enviar</Button>
         </Form>
     );
@@ -22,6 +22,29 @@ describe('PersonFields', () => {
         renderWithApp(<Harness />);
 
         await user.type(screen.getByPlaceholderText('000.000.000-00'), '11111111111');
+        await user.click(screen.getByRole('button', { name: 'Enviar' }));
+
+        expect(await screen.findByText('Informe um CPF válido.')).toBeInTheDocument();
+    });
+
+    it('aceita o CPF original (legado) inalterado na edição', async () => {
+        const user = userEvent.setup();
+        renderWithApp(<Harness originalCpf="12345678901" initialCpf="123.456.789-01" />);
+
+        await user.click(screen.getByRole('button', { name: 'Enviar' }));
+
+        // Aguarda a validação terminar (os demais campos obrigatórios falham), sem erro no CPF.
+        expect(await screen.findByText('Por favor, digite o nome completo.')).toBeInTheDocument();
+        expect(screen.queryByText('Informe um CPF válido.')).not.toBeInTheDocument();
+    });
+
+    it('valida por completo um CPF alterado na edição', async () => {
+        const user = userEvent.setup();
+        renderWithApp(<Harness originalCpf="12345678901" initialCpf="123.456.789-01" />);
+
+        const input = screen.getByPlaceholderText('000.000.000-00');
+        await user.clear(input);
+        await user.type(input, '12345678900');
         await user.click(screen.getByRole('button', { name: 'Enviar' }));
 
         expect(await screen.findByText('Informe um CPF válido.')).toBeInTheDocument();

@@ -26,4 +26,31 @@ describe('Root', () => {
         expect(screen.getByTestId('collapsed')).toHaveTextContent('true');
         expect(screen.getByTestId('mobile')).toHaveTextContent('true');
     });
+
+    it('recolhe o menu ao navegar quando em modo mobile', () => {
+        renderWithApp(
+            <Root
+                content={() => null}
+                sider={props => (
+                    <div>
+                        <button onClick={() => props.onBreakpoint(true)}>quebrar</button>
+                        <button onClick={() => props.onCollapse(false, 'clickTrigger')}>abrir</button>
+                        <button onClick={() => props.onNavigate()}>navegar</button>
+                        <span data-testid="collapsed">{String(props.collapsed)}</span>
+                    </div>
+                )}
+            />,
+        );
+
+        // Desktop: navegar não recolhe.
+        fireEvent.click(screen.getByText('navegar'));
+        expect(screen.getByTestId('collapsed')).toHaveTextContent('false');
+
+        fireEvent.click(screen.getByText('quebrar'));
+        fireEvent.click(screen.getByText('abrir'));
+        expect(screen.getByTestId('collapsed')).toHaveTextContent('false');
+
+        fireEvent.click(screen.getByText('navegar'));
+        expect(screen.getByTestId('collapsed')).toHaveTextContent('true');
+    });
 });

@@ -29,6 +29,11 @@ describe('makeCompanyDeleteMessage', () => {
             .toBe('Não é possível excluir uma empresa que possui relatos vinculados.');
     });
 
+    it('decide só pelo status 400, sem depender da descrição em inglês', () => {
+        expect(makeCompanyDeleteMessage(ex(400, 'qualquer texto')))
+            .toBe('Não é possível excluir uma empresa que possui relatos vinculados.');
+    });
+
     it('retorna null para 404', () => {
         expect(makeCompanyDeleteMessage(ex(404))).toBeNull();
     });

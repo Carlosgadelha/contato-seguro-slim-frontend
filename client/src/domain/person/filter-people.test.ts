@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { filterPeople } from './filter-people';
+import { filterPeople, matchesPersonSearch } from './filter-people';
 import type { Person } from './person.type';
 
 const make = (id: number, name: string, cpf: string): Person.Model => ({
@@ -31,6 +31,23 @@ describe('filterPeople', () => {
     it('busca por CPF parcial mascarado ou completo', () => {
         expect(filterPeople(people, '529.982')).toEqual([joao]);
         expect(filterPeople(people, '11144477735')).toEqual([maria]);
+    });
+
+    it('busca por CPF só com dígitos e atravessando a pontuação', () => {
+        expect(filterPeople(people, '52998224725')).toEqual([joao]);
+        expect(filterPeople(people, '529.982.247-25')).toEqual([joao]);
+        expect(filterPeople(people, '529982')).toEqual([joao]);
+    });
+
+    it('termo misto como "ana 1" casa só por nome, não por CPF', () => {
+        const ana = make(3, 'Ana', '11144477735');
+        expect(matchesPersonSearch(ana, 'ana 1')).toBe(false);
+        expect(matchesPersonSearch(ana, 'ana')).toBe(true);
+    });
+
+    it('termo só com espaços retorna todos', () => {
+        expect(filterPeople(people, '   ')).toHaveLength(2);
+        expect(matchesPersonSearch(joao, '   ')).toBe(true);
     });
 
     it('retorna vazio quando nada corresponde', () => {

@@ -15,10 +15,8 @@ export const makeCompanySaveMessage: MakeMessage = response => {
 
 /** Mensagens específicas ao excluir uma empresa. */
 export const makeCompanyDeleteMessage: MakeMessage = response => {
-    if (
-        response.statusCode === 400
-        && response.error?.description === 'Cannot delete company with records'
-    )
+    // Decide só pelo status: a descrição da API é em inglês e não deve ser comparada.
+    if (response.statusCode === 400)
         return 'Não é possível excluir uma empresa que possui relatos vinculados.';
 
     return null;

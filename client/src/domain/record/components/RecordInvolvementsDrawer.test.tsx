@@ -114,6 +114,28 @@ describe('RecordInvolvementsDrawer', () => {
         await waitFor(() => expect(listInvolvements).toHaveBeenCalledTimes(2));
     });
 
+    it('filtra o seletor de pessoa por CPF só com dígitos', { timeout: 30000 }, async () => {
+        const user = userEvent.setup();
+        mockList([], true);
+        renderDrawer();
+
+        await screen.findByText('Anônimo');
+        const [personSelect] = screen.getAllByRole('combobox');
+
+        await user.click(personSelect);
+        await user.type(personSelect, '11144477735');
+
+        expect(await screen.findByText('Bruno — 111.444.777-35')).toBeInTheDocument();
+        expect(screen.queryByText('Ana — 529.982.247-25')).not.toBeInTheDocument();
+    });
+
+    it('mostra Skeleton enquanto carrega os envolvidos', async () => {
+        vi.mocked(listInvolvements).mockReturnValue(new Promise(() => {}) as never);
+        const { container } = renderDrawer();
+
+        await waitFor(() => expect(container.ownerDocument.querySelector('.ant-skeleton')).not.toBeNull());
+    });
+
     it('o Popconfirm de remoção avisa que não poderá vincular de novo', { timeout: 30000 }, async () => {
         const user = userEvent.setup();
         mockList([involvement()], true);
