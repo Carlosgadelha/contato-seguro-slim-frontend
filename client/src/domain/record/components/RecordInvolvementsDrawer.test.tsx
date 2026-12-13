@@ -95,7 +95,7 @@ describe('RecordInvolvementsDrawer', () => {
         expect(await screen.findByText('Pessoa removida')).toBeInTheDocument();
     });
 
-    it('recarrega a lista após vincular', { timeout: 30000 }, async () => {
+    it('recarrega a lista após vincular', async () => {
         const user = userEvent.setup();
         mockList([], true);
         vi.mocked(createInvolvement).mockResolvedValue({ statusCode: 201, data: { involvement: involvement() } } as never);
@@ -114,7 +114,7 @@ describe('RecordInvolvementsDrawer', () => {
         await waitFor(() => expect(listInvolvements).toHaveBeenCalledTimes(2));
     });
 
-    it('filtra o seletor de pessoa por CPF só com dígitos', { timeout: 30000 }, async () => {
+    it('filtra o seletor de pessoa por CPF só com dígitos', async () => {
         const user = userEvent.setup();
         mockList([], true);
         renderDrawer();
@@ -136,7 +136,7 @@ describe('RecordInvolvementsDrawer', () => {
         await waitFor(() => expect(container.ownerDocument.querySelector('.ant-skeleton')).not.toBeNull());
     });
 
-    it('o Popconfirm de remoção avisa que não poderá vincular de novo', { timeout: 30000 }, async () => {
+    it('o Popconfirm de remoção avisa que não poderá vincular de novo', async () => {
         const user = userEvent.setup();
         mockList([involvement()], true);
         renderDrawer();
