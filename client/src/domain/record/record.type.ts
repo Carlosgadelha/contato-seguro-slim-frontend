@@ -1,3 +1,5 @@
+import type { Company } from '@domain/company/company.type';
+
 export namespace Record {
     export type Status =
         | 'awaiting_investigation'
@@ -14,5 +16,6 @@ export namespace Record {
         created_at: string;
         updated_at: string;
         deleted_at: string | null;
+        company: Company.Model | null;
     };
 }
