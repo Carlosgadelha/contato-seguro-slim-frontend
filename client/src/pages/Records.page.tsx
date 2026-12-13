@@ -1,81 +1,81 @@
 import { Fragment } from 'react';
 
-import { Button, Row, type TableColumnsType, Typography } from 'antd';
+import { Button, Row, Typography } from 'antd';
 
 import { Show } from '@domain/@shared/Show';
 import { Table } from '@domain/@shared/Table';
 import { CompaniesContextProvider } from '@domain/company/Companies.context';
+import { PeopleContextProvider } from '@domain/person/People.context';
 import { CreateRecordModal } from '@domain/record/components/CreateRecordModal';
 import { EditRecordModal } from '@domain/record/components/EditRecordModal';
-import { RecordsActionsCell } from '@domain/record/components/RecordsActionsCell';
-import { RECORD_STATUS_LABELS } from '@domain/record/record.labels';
-import type { Record } from '@domain/record/record.type';
+import { RecordInvolvementsDrawer } from '@domain/record/components/RecordInvolvementsDrawer';
+import { RECORD_COLUMNS } from '@domain/record/record.columns';
 import { RecordsContextProvider } from '@domain/record/Records.context';
-
-const COLUMNS: TableColumnsType<Record.Model> = [
-    {
-        title: 'ID',
-        dataIndex: 'id',
-        render: value => `#${value}`,
-    },
-    {
-        title: 'Título',
-        dataIndex: 'title',
-    },
-    {
-        title: 'Status',
-        dataIndex: 'status',
-        render: value => RECORD_STATUS_LABELS[value as Record.Status] ?? value,
-    },
-    {
-        render: (_, record) => <RecordsActionsCell record={record} />,
-    },
-];
 
 export function Records() {
     return (
         <CompaniesContextProvider>
             {() => (
-                <RecordsContextProvider>
-                    {({
-                        isLoading,
-                        records,
-                        setIsCreateModalVisible,
-                        isCreateModalVisible,
-                        isEditModalVisible,
-                    }) => (
-                        <Fragment>
-                            <main>
-                                <Row justify="space-between" align="middle" wrap gutter={[8, 8]}>
-                                    <Typography.Title level={3}>
+                <PeopleContextProvider>
+                    {() => (
+                        <RecordsContextProvider>
+                            {({
+                                isLoading,
+                                records,
+                                setIsCreateModalVisible,
+                                isCreateModalVisible,
+                                isEditModalVisible,
+                                isInvolvementsDrawerVisible,
+                                setIsInvolvementsDrawerVisible,
+                                record,
+                                setRecordId,
+                            }) => (
+                                <Fragment>
+                                    <main>
+                                        <Row justify="space-between" align="middle" wrap gutter={[8, 8]}>
+                                            <Typography.Title level={3}>
                                         Relatos
-                                    </Typography.Title>
+                                            </Typography.Title>
 
-                                    <Button
-                                        type="primary"
-                                        onClick={() => setIsCreateModalVisible(true)}
-                                    >
+                                            <Button
+                                                type="primary"
+                                                onClick={() => setIsCreateModalVisible(true)}
+                                            >
                                         Cadastrar
-                                    </Button>
-                                </Row>
+                                            </Button>
+                                        </Row>
 
-                                <Table
-                                    columns={COLUMNS}
-                                    dataSource={records}
-                                    loading={isLoading}
-                                />
-                            </main>
+                                        <Table
+                                            columns={RECORD_COLUMNS}
+                                            dataSource={records}
+                                            loading={isLoading}
+                                        />
+                                    </main>
 
-                            <Show when={isCreateModalVisible}>
-                                <CreateRecordModal />
-                            </Show>
+                                    <Show when={isCreateModalVisible}>
+                                        <CreateRecordModal />
+                                    </Show>
 
-                            <Show when={isEditModalVisible}>
-                                <EditRecordModal />
-                            </Show>
-                        </Fragment>
+                                    <Show when={isEditModalVisible}>
+                                        <EditRecordModal />
+                                    </Show>
+
+                                    <Show when={isInvolvementsDrawerVisible && !!record}>
+                                        {record && (
+                                            <RecordInvolvementsDrawer
+                                                record={record}
+                                                onClose={() => {
+                                                    setIsInvolvementsDrawerVisible(false);
+                                                    setRecordId(null);
+                                                }}
+                                            />
+                                        )}
+                                    </Show>
+                                </Fragment>
+                            )}
+                        </RecordsContextProvider>
                     )}
-                </RecordsContextProvider>
+                </PeopleContextProvider>
             )}
         </CompaniesContextProvider>
     );
