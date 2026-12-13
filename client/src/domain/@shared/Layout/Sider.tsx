@@ -5,13 +5,16 @@ import type { RenderSiderProps } from './Root';
 
 type SiderProps = RenderSiderProps & Pick<MenuProps, 'items' | 'defaultSelectedKeys'>;
 
-export function Sider({ collapsed, onCollapse, items, defaultSelectedKeys }: SiderProps) {
+export function Sider({ collapsed, onCollapse, isMobile, onBreakpoint, items, defaultSelectedKeys }: SiderProps) {
     const { token } = theme.useToken();
 
     return (
         <AntdSider
             width={200}
             collapsible
+            breakpoint="md"
+            collapsedWidth={isMobile ? 0 : 80}
+            onBreakpoint={onBreakpoint}
             collapsed={collapsed}
             onCollapse={onCollapse}
             style={{ background: token.colorBgContainer }}

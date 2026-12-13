@@ -5,6 +5,8 @@ import { Layout as AntdLayout, type SiderProps as AntdSiderProps } from 'antd';
 export type RenderSiderProps = {
     collapsed: NonNullable<AntdSiderProps['collapsed']>,
     onCollapse: NonNullable<AntdSiderProps['onCollapse']>,
+    isMobile: boolean,
+    onBreakpoint: (broken: boolean) => void,
 };
 
 type Props = {
@@ -14,10 +16,24 @@ type Props = {
 
 export function Root({ sider, content }: Props) {    
     const [collapsed, setCollapsed] = useState(false);
+    const [isMobile, setIsMobile] = useState(false);
+
+    // Ao atingir o breakpoint, o menu é recolhido automaticamente.
+    const handleBreakpoint = (broken: boolean) => {
+        setIsMobile(broken);
+
+        if (broken)
+            setCollapsed(true);
+    };
 
     return (
         <AntdLayout style={{ minHeight: '100vh' }} hasSider>
-            {sider({ collapsed, onCollapse: value => setCollapsed(value) })}
+            {sider({
+                collapsed,
+                onCollapse: value => setCollapsed(value),
+                isMobile,
+                onBreakpoint: handleBreakpoint,
+            })}
 
             {content()}
         </AntdLayout>

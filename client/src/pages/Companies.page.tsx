@@ -47,7 +47,7 @@ export function Companies() {
             }) => (
                 <Fragment>
                     <main>
-                        <Row justify="space-between" align="middle">
+                        <Row justify="space-between" align="middle" wrap gutter={[8, 8]}>
                             <Typography.Title level={3}>
                                 Empresas
                             </Typography.Title>

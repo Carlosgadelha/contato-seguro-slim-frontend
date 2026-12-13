@@ -1,0 +1,29 @@
+import { fireEvent, screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+
+import { renderWithApp } from '../../../test/render';
+import { Root } from './Root';
+
+describe('Root', () => {
+    it('recolhe o menu quando o Sider sinaliza breakpoint', () => {
+        renderWithApp(
+            <Root
+                content={() => null}
+                sider={props => (
+                    <div>
+                        <button onClick={() => props.onBreakpoint(true)}>quebrar</button>
+                        <span data-testid="collapsed">{String(props.collapsed)}</span>
+                        <span data-testid="mobile">{String(props.isMobile)}</span>
+                    </div>
+                )}
+            />,
+        );
+
+        expect(screen.getByTestId('collapsed')).toHaveTextContent('false');
+
+        fireEvent.click(screen.getByText('quebrar'));
+
+        expect(screen.getByTestId('collapsed')).toHaveTextContent('true');
+        expect(screen.getByTestId('mobile')).toHaveTextContent('true');
+    });
+});
