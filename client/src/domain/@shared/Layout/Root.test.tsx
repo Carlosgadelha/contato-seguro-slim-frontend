@@ -1,3 +1,5 @@
+import { theme } from 'antd';
+
 import { fireEvent, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
@@ -122,5 +124,24 @@ describe('Root', () => {
 
         expect(screen.getByTestId('collapsed')).toHaveTextContent('true');
         expect(screen.queryByTestId('mobile-menu-mask')).not.toBeInTheDocument();
+    });
+
+    it('no mobile, cabeçalho e fundo do menu ficam abaixo de drawers e modais do antd', () => {
+        const { zIndexPopupBase } = theme.getDesignToken();
+        const { container } = renderWithApp(
+            <Root
+                content={() => null}
+                sider={props => <button onClick={() => props.onBreakpoint(true)}>quebrar</button>}
+            />,
+        );
+
+        fireEvent.click(screen.getByText('quebrar'));
+        fireEvent.click(screen.getByRole('button', { name: 'Abrir menu' }));
+
+        const headerZ = Number(container.querySelector<HTMLElement>('header')?.style.zIndex);
+        const maskZ = Number(screen.getByTestId('mobile-menu-mask').style.zIndex);
+
+        expect(headerZ).toBeLessThan(zIndexPopupBase);
+        expect(maskZ).toBeLessThan(headerZ);
     });
 });

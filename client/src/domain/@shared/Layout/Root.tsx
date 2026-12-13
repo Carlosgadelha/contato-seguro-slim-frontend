@@ -4,8 +4,7 @@ import { Button, Layout as AntdLayout, type SiderProps as AntdSiderProps, theme,
 
 import { CloseOutlined, MenuOutlined } from '@ant-design/icons';
 
-/** Altura do cabeçalho mobile; o menu aberto começa logo abaixo dele. */
-export const MOBILE_HEADER_HEIGHT = 56;
+import { MOBILE_HEADER_HEIGHT, MOBILE_LAYERS } from './layout.constants';
 
 export type RenderSiderProps = {
     collapsed: NonNullable<AntdSiderProps['collapsed']>,
@@ -46,7 +45,7 @@ export function Root({ sider, content }: Props) {
                     style={{
                         position: 'sticky',
                         top: 0,
-                        zIndex: 1001,
+                        zIndex: MOBILE_LAYERS.header,
                         display: 'flex',
                         alignItems: 'center',
                         gap: 8,
@@ -79,7 +78,7 @@ export function Root({ sider, content }: Props) {
                         position: 'fixed',
                         inset: 0,
                         top: MOBILE_HEADER_HEIGHT,
-                        zIndex: 999,
+                        zIndex: MOBILE_LAYERS.mask,
                         background: token.colorBgMask,
                     }}
                 />

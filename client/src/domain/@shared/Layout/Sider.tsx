@@ -1,7 +1,8 @@
 import { Menu as AntdMenu, type MenuProps, theme } from 'antd';
 import AntdSider from 'antd/es/layout/Sider';
 
-import { MOBILE_HEADER_HEIGHT, type RenderSiderProps } from './Root';
+import { MOBILE_HEADER_HEIGHT, MOBILE_LAYERS } from './layout.constants';
+import type { RenderSiderProps } from './Root';
 
 type SiderProps = RenderSiderProps & Pick<MenuProps, 'items' | 'selectedKeys'>;
 
@@ -31,7 +32,7 @@ export function Sider({ collapsed, onCollapse, isMobile, onBreakpoint, onNavigat
                         top: MOBILE_HEADER_HEIGHT,
                         bottom: 0,
                         insetInlineStart: 0,
-                        zIndex: 1000,
+                        zIndex: MOBILE_LAYERS.sider,
                     }
                     : {
                         position: 'sticky',

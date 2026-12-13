@@ -1,6 +1,9 @@
+import { theme } from 'antd';
+
 import { describe, expect, it, vi } from 'vitest';
 
 import { renderWithApp } from '../../../test/render';
+import { MOBILE_LAYERS } from './layout.constants';
 import { Sider } from './Sider';
 
 const renderSider = (isMobile: boolean) => renderWithApp(
@@ -42,5 +45,16 @@ describe('Sider', () => {
         const { container } = renderSider(true);
 
         expect(container.querySelector('aside')).toHaveStyle({ position: 'fixed', top: '56px', bottom: '0px' });
+    });
+
+    it('no mobile, o menu aberto fica abaixo de drawers e modais do antd e acima do fundo escurecido', () => {
+        const { zIndexPopupBase } = theme.getDesignToken();
+        const { container } = renderSider(true);
+
+        const siderZ = Number(container.querySelector<HTMLElement>('aside')?.style.zIndex);
+
+        expect(siderZ).toBeLessThan(zIndexPopupBase);
+        expect(siderZ).toBeGreaterThan(MOBILE_LAYERS.mask);
+        expect(siderZ).toBeLessThan(MOBILE_LAYERS.header);
     });
 });
