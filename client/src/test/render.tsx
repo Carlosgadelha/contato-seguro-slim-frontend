@@ -1,15 +1,15 @@
 import type { ReactElement } from 'react';
 
-import { App, ConfigProvider } from 'antd';
+import { App } from 'antd';
 
-import { ANTD_LOCALE } from '@domain/@shared/locale';
+import { AppearanceContextProvider } from '@domain/@shared/appearance/Appearance.context';
 import { render, type RenderResult } from '@testing-library/react';
 
-/** Renderiza a interface como no `App`: locale pt-BR e `<App>` do antd (message, modal, notification). */
+/** Renderiza a interface como no `App`: aparência (tema, fonte, locale pt-BR) e `<App>` do antd. */
 export function renderWithApp(ui: ReactElement): RenderResult {
     return render(
-        <ConfigProvider locale={ANTD_LOCALE}>
+        <AppearanceContextProvider>
             <App>{ui}</App>
-        </ConfigProvider>,
+        </AppearanceContextProvider>,
     );
 }

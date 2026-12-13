@@ -24,4 +24,6 @@ window.getComputedStyle = (element: Element) => originalGetComputedStyle(element
 
 afterEach(() => {
     cleanup();
+    // Preferências de aparência ficam no localStorage; cada teste começa limpo.
+    localStorage.clear();
 });

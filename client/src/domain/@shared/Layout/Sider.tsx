@@ -3,9 +3,9 @@ import AntdSider from 'antd/es/layout/Sider';
 
 import { MOBILE_HEADER_HEIGHT, type RenderSiderProps } from './Root';
 
-type SiderProps = RenderSiderProps & Pick<MenuProps, 'items' | 'defaultSelectedKeys'>;
+type SiderProps = RenderSiderProps & Pick<MenuProps, 'items' | 'selectedKeys'>;
 
-export function Sider({ collapsed, onCollapse, isMobile, onBreakpoint, onNavigate, items, defaultSelectedKeys }: SiderProps) {
+export function Sider({ collapsed, onCollapse, isMobile, onBreakpoint, onNavigate, items, selectedKeys }: SiderProps) {
     const { token } = theme.useToken();
 
     return (
@@ -35,7 +35,7 @@ export function Sider({ collapsed, onCollapse, isMobile, onBreakpoint, onNavigat
                 mode="inline"
                 theme="dark"
                 items={items}
-                defaultSelectedKeys={defaultSelectedKeys}
+                selectedKeys={selectedKeys}
                 onClick={onNavigate}
                 style={{ height: '100%', borderRight: 0 }}
             />
