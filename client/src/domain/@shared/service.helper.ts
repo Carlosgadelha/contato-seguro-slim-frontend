@@ -4,8 +4,6 @@ import type { MakeMessage } from '@domain/@shared/error-messages';
 import { translateServiceError } from '@domain/@shared/error-messages';
 import type { Service } from '@domain/@shared/service.type';
 
-export type { MakeMessage };
-
 export function hasServiceError(response: Service.DefaultResponse | Service.ExceptionResponse): response is Service.ExceptionResponse {
     if (response instanceof Error)
         return true;

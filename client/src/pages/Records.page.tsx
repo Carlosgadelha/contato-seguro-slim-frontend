@@ -34,14 +34,14 @@ export function Records() {
                                     <main>
                                         <Row justify="space-between" align="middle" wrap gutter={[8, 8]}>
                                             <Typography.Title level={3}>
-                                        Relatos
+                                                Relatos
                                             </Typography.Title>
 
                                             <Button
                                                 type="primary"
                                                 onClick={() => setIsCreateModalVisible(true)}
                                             >
-                                        Cadastrar
+                                                Cadastrar
                                             </Button>
                                         </Row>
 
@@ -60,7 +60,7 @@ export function Records() {
                                         <EditRecordModal />
                                     </Show>
 
-                                    <Show when={isInvolvementsDrawerVisible && !!record}>
+                                    <Show when={isInvolvementsDrawerVisible}>
                                         {record && (
                                             <RecordInvolvementsDrawer
                                                 record={record}

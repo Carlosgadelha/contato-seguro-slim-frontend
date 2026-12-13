@@ -47,7 +47,7 @@ describe('handleServiceError', () => {
         return { ...spies, props: spies as unknown as useAppProps };
     };
 
-    it('calls notification.error with error.message when response is an Error', () => {
+    it('calls notification.error with the network message when response is an Error', () => {
         const app = makeApp();
         const response = new Error('something broke');
 
