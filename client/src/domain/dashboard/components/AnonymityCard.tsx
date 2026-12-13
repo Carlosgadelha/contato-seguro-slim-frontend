@@ -1,4 +1,4 @@
-import { Flex, Progress, Typography } from 'antd';
+import { Flex, Progress, Statistic, theme, Typography } from 'antd';
 
 import type { Record } from '@domain/record/record.type';
 
@@ -19,6 +19,9 @@ export function AnonymityCard({ records, recordsLoading, recordsError, onRetryRe
 
     const stats = computeAnonymityStats(flags.data ?? []);
 
+    // Mesmas cores das tags do painel de envolvidos: dourado = anônimo, azul = identificado.
+    const { token } = theme.useToken();
+
     return (
         <DashboardBlock
             title="Anonimato"
@@ -30,10 +33,33 @@ export function AnonymityCard({ records, recordsLoading, recordsError, onRetryRe
             {stats.anonymousPercent === null ? (
                 <Typography.Text type="secondary">Sem relatos</Typography.Text>
             ) : (
-                <Flex vertical gap={8}>
-                    <Progress type="circle" percent={stats.anonymousPercent} format={percent => `${percent}%`} />
-                    <Typography.Text>Anônimos: {stats.anonymous}</Typography.Text>
-                    <Typography.Text>Identificados: {stats.identified}</Typography.Text>
+                <Flex align="center" justify="center" gap={32} wrap>
+                    <Progress
+                        type="circle"
+                        size={96}
+                        percent={stats.anonymousPercent}
+                        status="normal"
+                        strokeColor={token.colorWarning}
+                        trailColor={token.colorPrimary}
+                        format={percent => `${percent}%`}
+                    />
+
+                    <Flex gap={32}>
+                        <div data-testid="anonymity-anonymous">
+                            <Statistic
+                                title="Anônimos"
+                                value={stats.anonymous}
+                                valueStyle={{ color: token.colorWarning }}
+                            />
+                        </div>
+                        <div data-testid="anonymity-identified">
+                            <Statistic
+                                title="Identificados"
+                                value={stats.identified}
+                                valueStyle={{ color: token.colorPrimary }}
+                            />
+                        </div>
+                    </Flex>
                 </Flex>
             )}
         </DashboardBlock>
