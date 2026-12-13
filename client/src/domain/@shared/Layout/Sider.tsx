@@ -19,16 +19,25 @@ export function Sider({ collapsed, onCollapse, isMobile, onBreakpoint, onNavigat
             onBreakpoint={onBreakpoint}
             collapsed={collapsed}
             onCollapse={onCollapse}
-            // No mobile, o menu aberto abre abaixo do cabeçalho, sobre o conteúdo, sem empurrá-lo.
+            // Desktop: fixo na tela ao rolar (sticky), mas no fluxo do layout, então o conteúdo
+            // acompanha a largura do menu (200px/80px) sem sobreposição.
+            // Mobile: abre fixo abaixo do cabeçalho, sobre o conteúdo, sem empurrá-lo.
             style={{
                 background: token.colorBgContainer,
-                ...(isMobile && {
-                    position: 'fixed',
-                    top: MOBILE_HEADER_HEIGHT,
-                    bottom: 0,
-                    insetInlineStart: 0,
-                    zIndex: 1000,
-                }),
+                overflow: 'auto',
+                ...(isMobile
+                    ? {
+                        position: 'fixed',
+                        top: MOBILE_HEADER_HEIGHT,
+                        bottom: 0,
+                        insetInlineStart: 0,
+                        zIndex: 1000,
+                    }
+                    : {
+                        position: 'sticky',
+                        top: 0,
+                        height: '100vh',
+                    }),
             }}
         >
             <AntdMenu

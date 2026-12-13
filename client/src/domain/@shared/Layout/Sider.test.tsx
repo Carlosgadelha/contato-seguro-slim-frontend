@@ -26,4 +26,21 @@ describe('Sider', () => {
 
         expect(container.querySelector('.ant-layout-sider-trigger')).not.toBeNull();
     });
+
+    it('no desktop, fica fixo na tela ao rolar e rola por dentro se tiver muitos itens', () => {
+        const { container } = renderSider(false);
+
+        expect(container.querySelector('aside')).toHaveStyle({
+            position: 'sticky',
+            top: '0px',
+            height: '100vh',
+            overflow: 'auto',
+        });
+    });
+
+    it('no mobile, abre fixo abaixo do cabeçalho', () => {
+        const { container } = renderSider(true);
+
+        expect(container.querySelector('aside')).toHaveStyle({ position: 'fixed', top: '56px', bottom: '0px' });
+    });
 });

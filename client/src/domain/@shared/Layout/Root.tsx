@@ -1,6 +1,6 @@
 import { type ReactNode, useState } from 'react';
 
-import { Button, Layout as AntdLayout, type SiderProps as AntdSiderProps, Typography } from 'antd';
+import { Button, Layout as AntdLayout, type SiderProps as AntdSiderProps, theme, Typography } from 'antd';
 
 import { CloseOutlined, MenuOutlined } from '@ant-design/icons';
 
@@ -24,6 +24,8 @@ export function Root({ sider, content }: Props) {
     const [collapsed, setCollapsed] = useState(false);
     const [isMobile, setIsMobile] = useState(false);
 
+    const { token } = theme.useToken();
+
     // Ao atingir o breakpoint, o menu é recolhido; ao voltar para o desktop, é reaberto.
     const handleBreakpoint = (broken: boolean) => {
         setIsMobile(broken);
@@ -38,10 +40,13 @@ export function Root({ sider, content }: Props) {
 
     return (
         <AntdLayout style={{ minHeight: '100vh' }}>
-            {/* No mobile, o botão do menu fica no topo, no fluxo normal (sem aba flutuante sobre o conteúdo). */}
+            {/* No mobile, o botão do menu fica no topo, no fluxo normal e fixo ao rolar (sem aba flutuante sobre o conteúdo). */}
             {isMobile && (
                 <AntdLayout.Header
                     style={{
+                        position: 'sticky',
+                        top: 0,
+                        zIndex: 1001,
                         display: 'flex',
                         alignItems: 'center',
                         gap: 8,
@@ -62,6 +67,22 @@ export function Root({ sider, content }: Props) {
                         Contato Seguro Slim
                     </Typography.Text>
                 </AntdLayout.Header>
+            )}
+
+            {/* Fundo escurecido atrás do menu aberto no mobile; tocar nele fecha o menu. */}
+            {isMobile && !collapsed && (
+                <div
+                    data-testid="mobile-menu-mask"
+                    aria-hidden="true"
+                    onClick={() => setCollapsed(true)}
+                    style={{
+                        position: 'fixed',
+                        inset: 0,
+                        top: MOBILE_HEADER_HEIGHT,
+                        zIndex: 999,
+                        background: token.colorBgMask,
+                    }}
+                />
             )}
 
             <AntdLayout hasSider>

@@ -9,7 +9,8 @@ export function Content() {
     const currentYear = dayjs().year();
 
     return (
-        <AntdLayout style={{ padding: screens.md ? '0 24px' : 0 }}>
+        // `minWidth: 0` deixa o conteúdo encolher ao lado do menu: tabelas largas rolam dentro do card.
+        <AntdLayout style={{ padding: screens.md ? '0 24px' : 0, minWidth: 0 }}>
             <AntdLayout.Content style={{ padding: screens.md ? 24 : 12, margin: 0, minHeight: 200 }}>
                 <Outlet />
             </AntdLayout.Content>

@@ -98,4 +98,29 @@ describe('Root', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Fechar menu' }));
         expect(screen.getByTestId('collapsed')).toHaveTextContent('true');
     });
+
+    it('no mobile, o cabeçalho fica fixo no topo e tocar fora do menu aberto o fecha', () => {
+        const { container } = renderWithApp(
+            <Root
+                content={() => null}
+                sider={props => (
+                    <div>
+                        <button onClick={() => props.onBreakpoint(true)}>quebrar</button>
+                        <span data-testid="collapsed">{String(props.collapsed)}</span>
+                    </div>
+                )}
+            />,
+        );
+
+        fireEvent.click(screen.getByText('quebrar'));
+
+        expect(container.querySelector('header')).toHaveStyle({ position: 'sticky', top: '0px' });
+        expect(screen.queryByTestId('mobile-menu-mask')).not.toBeInTheDocument();
+
+        fireEvent.click(screen.getByRole('button', { name: 'Abrir menu' }));
+        fireEvent.click(screen.getByTestId('mobile-menu-mask'));
+
+        expect(screen.getByTestId('collapsed')).toHaveTextContent('true');
+        expect(screen.queryByTestId('mobile-menu-mask')).not.toBeInTheDocument();
+    });
 });
