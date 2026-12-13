@@ -6,9 +6,9 @@ import { onlyDigits } from '@domain/@shared/document';
 import { handleServiceError, hasServiceError } from '@domain/@shared/service.helper';
 import { sleep } from '@domain/@shared/sleep';
 
-import { makeCompanySaveMessage } from '../company.messages';
 import { createCompany } from '../api/create-company.service';
 import { useCompaniesContext } from '../Companies.context';
+import { makeCompanySaveMessage } from '../company.messages';
 import { CompanyFields, type Values } from './CompanyFields';
 
 export function CreateCompanyModal() {

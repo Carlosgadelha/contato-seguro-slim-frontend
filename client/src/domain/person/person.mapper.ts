@@ -1,7 +1,6 @@
-import type { Dayjs } from 'dayjs';
-
 import { fromApiDate, toApiDate } from '@domain/@shared/date';
 import { formatCpf, onlyDigits } from '@domain/@shared/document';
+import type { Dayjs } from 'dayjs';
 
 import type { Person } from './person.type';
 

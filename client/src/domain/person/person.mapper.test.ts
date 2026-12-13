@@ -1,9 +1,8 @@
+import { fromApiDate } from '@domain/@shared/date';
 import { describe, expect, it } from 'vitest';
 
-import { fromApiDate } from '@domain/@shared/date';
-
-import type { Person } from './person.type';
 import { toPersonBody, toPersonFormValues } from './person.mapper';
+import type { Person } from './person.type';
 
 const person: Person.Model = {
     id: 1,

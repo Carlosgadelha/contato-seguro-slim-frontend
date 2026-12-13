@@ -1,6 +1,5 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-
 import { Request } from '@domain/@shared/request';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { createPerson } from './create-person.service';
 import { listPeople } from './list-people.service';

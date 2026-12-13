@@ -1,7 +1,7 @@
 import type { useAppProps } from 'antd/es/app/context';
 
-import { translateServiceError } from '@domain/@shared/error-messages';
 import type { MakeMessage } from '@domain/@shared/error-messages';
+import { translateServiceError } from '@domain/@shared/error-messages';
 import type { Service } from '@domain/@shared/service.type';
 
 export type { MakeMessage };

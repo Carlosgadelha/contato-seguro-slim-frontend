@@ -1,6 +1,6 @@
-import { describe, expect, it, vi } from 'vitest';
-
 import type { useAppProps } from 'antd/es/app/context';
+
+import { describe, expect, it, vi } from 'vitest';
 
 import { GENERIC_ERROR_MESSAGES, NETWORK_ERROR_MESSAGE } from './error-messages';
 import { handleServiceError, hasServiceError } from './service.helper';

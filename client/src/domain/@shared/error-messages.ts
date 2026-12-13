@@ -60,16 +60,16 @@ export function translateServiceError(response: Service.ExceptionResponse, makeM
     }
 
     switch (response.statusCode) {
-        case 400:
-            return GENERIC_ERROR_MESSAGES[400];
-        case 404:
-            return GENERIC_ERROR_MESSAGES[404];
-        case 409:
-            return GENERIC_ERROR_MESSAGES[409];
-        case 422:
-            return translateValidationMessage(response.error?.description);
-        default:
-            return GENERIC_ERROR_MESSAGES[500];
+    case 400:
+        return GENERIC_ERROR_MESSAGES[400];
+    case 404:
+        return GENERIC_ERROR_MESSAGES[404];
+    case 409:
+        return GENERIC_ERROR_MESSAGES[409];
+    case 422:
+        return translateValidationMessage(response.error?.description);
+    default:
+        return GENERIC_ERROR_MESSAGES[500];
     }
 }
 

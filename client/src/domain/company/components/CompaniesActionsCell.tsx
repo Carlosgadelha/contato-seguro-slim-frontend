@@ -6,9 +6,9 @@ import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { handleServiceError, hasServiceError } from '@domain/@shared/service.helper';
 import { sleep } from '@domain/@shared/sleep';
 
-import { makeCompanyDeleteMessage } from '../company.messages';
 import { deleteCompany } from '../api/delete-company.service';
 import { useCompaniesContext } from '../Companies.context';
+import { makeCompanyDeleteMessage } from '../company.messages';
 import type { Company } from '../company.type';
 
 type Props = { company: Company.Model };
