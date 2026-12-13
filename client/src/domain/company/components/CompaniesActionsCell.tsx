@@ -8,6 +8,7 @@ import { sleep } from '@domain/@shared/sleep';
 
 import { deleteCompany } from '../api/delete-company.service';
 import { useCompaniesContext } from '../Companies.context';
+import { makeCompanyDeleteMessage } from '../company.messages';
 import type { Company } from '../company.type';
 
 type Props = { company: Company.Model };
@@ -35,7 +36,7 @@ export function CompaniesActionsCell({ company }: Props) {
         setIsSending(false);
 
         if (hasServiceError(response))
-            return handleServiceError(app, response);
+            return handleServiceError(app, response, makeCompanyDeleteMessage);
 
         setIsPopconfirmVisible(false);
         fetchCompanies();

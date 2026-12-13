@@ -1,15 +1,17 @@
 import { Outlet } from 'react-router';
 
-import { Layout as AntdLayout } from 'antd';
+import { Grid, Layout as AntdLayout } from 'antd';
 
 import dayjs from 'dayjs';
 
 export function Content() {
+    const screens = Grid.useBreakpoint();
     const currentYear = dayjs().year();
 
     return (
-        <AntdLayout style={{ padding: '0 24px' }}>
-            <AntdLayout.Content style={{ padding: 24, margin: 0, minHeight: 200 }}>
+        // `minWidth: 0` deixa o conteúdo encolher ao lado do menu: tabelas largas rolam dentro do card.
+        <AntdLayout style={{ padding: screens.md ? '0 24px' : 0, minWidth: 0 }}>
+            <AntdLayout.Content style={{ padding: screens.md ? 24 : 12, margin: 0, minHeight: 200 }}>
                 <Outlet />
             </AntdLayout.Content>
 
