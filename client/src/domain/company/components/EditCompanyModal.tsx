@@ -2,9 +2,11 @@ import { useState } from 'react';
 
 import { App, Divider, Form, Modal } from 'antd';
 
+import { formatCnpj, onlyDigits } from '@domain/@shared/document';
 import { handleServiceError, hasServiceError } from '@domain/@shared/service.helper';
 import { sleep } from '@domain/@shared/sleep';
 
+import { makeCompanySaveMessage } from '../company.messages';
 import { updateCompany } from '../api/update-company.service';
 import { useCompaniesContext } from '../Companies.context';
 import { CompanyFields, type Values } from './CompanyFields';
@@ -34,14 +36,14 @@ export function EditCompanyModal() {
     const onFinish = async (values: Values) => {
         setIsSending(true);
 
-        const response = await updateCompany(company.id, values);
+        const response = await updateCompany(company.id, { ...values, cnpj: onlyDigits(values.cnpj) });
 
         await sleep(1000);
 
         setIsSending(false);
 
         if (hasServiceError(response))
-            return handleServiceError(app, response);
+            return handleServiceError(app, response, makeCompanySaveMessage);
 
         close();
         fetchCompanies();
@@ -65,7 +67,7 @@ export function EditCompanyModal() {
                 name="editCompany"
                 layout="vertical"
                 autoComplete="off"
-                initialValues={company}
+                initialValues={{ ...company, cnpj: formatCnpj(company.cnpj) }}
             >
                 <CompanyFields />
             </Form>

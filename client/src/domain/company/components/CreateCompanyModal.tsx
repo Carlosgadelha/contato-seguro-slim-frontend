@@ -2,9 +2,11 @@ import { useState } from 'react';
 
 import { App, Divider, Form, Modal } from 'antd';
 
+import { onlyDigits } from '@domain/@shared/document';
 import { handleServiceError, hasServiceError } from '@domain/@shared/service.helper';
 import { sleep } from '@domain/@shared/sleep';
 
+import { makeCompanySaveMessage } from '../company.messages';
 import { createCompany } from '../api/create-company.service';
 import { useCompaniesContext } from '../Companies.context';
 import { CompanyFields, type Values } from './CompanyFields';
@@ -23,14 +25,14 @@ export function CreateCompanyModal() {
     const onFinish = async (values: Values) => {
         setIsSending(true);
 
-        const response = await createCompany(values);
+        const response = await createCompany({ ...values, cnpj: onlyDigits(values.cnpj) });
 
         await sleep(1000);
 
         setIsSending(false);
 
         if (hasServiceError(response))
-            return handleServiceError(app, response);
+            return handleServiceError(app, response, makeCompanySaveMessage);
 
         close();
         fetchCompanies();

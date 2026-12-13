@@ -6,6 +6,7 @@ import { DeleteOutlined, EditOutlined } from '@ant-design/icons';
 import { handleServiceError, hasServiceError } from '@domain/@shared/service.helper';
 import { sleep } from '@domain/@shared/sleep';
 
+import { makeCompanyDeleteMessage } from '../company.messages';
 import { deleteCompany } from '../api/delete-company.service';
 import { useCompaniesContext } from '../Companies.context';
 import type { Company } from '../company.type';
@@ -35,7 +36,7 @@ export function CompaniesActionsCell({ company }: Props) {
         setIsSending(false);
 
         if (hasServiceError(response))
-            return handleServiceError(app, response);
+            return handleServiceError(app, response, makeCompanyDeleteMessage);
 
         setIsPopconfirmVisible(false);
         fetchCompanies();

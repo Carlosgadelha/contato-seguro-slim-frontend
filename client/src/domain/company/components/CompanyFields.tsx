@@ -2,6 +2,8 @@ import { Fragment } from 'react';
 
 import { Form, Input } from 'antd';
 
+import { formatCnpj, onlyDigits } from '@domain/@shared/document';
+
 export type Values = {
     name: string;
     cnpj: string;
@@ -22,13 +24,18 @@ export function CompanyFields() {
             <Form.Item<Values>
                 name="cnpj"
                 label="CNPJ"
+                normalize={formatCnpj}
                 rules={[
                     { required: true, message: 'Por favor, digite um CNPJ.' },
-                    { len: 14, message: 'O CNPJ deve ter 14 dígitos.' },
-                    { pattern: /^\d{14}$/, message: 'O CNPJ deve conter apenas números.' },
+                    {
+                        validator: (_, value) =>
+                            !value || onlyDigits(value).length === 14
+                                ? Promise.resolve()
+                                : Promise.reject(new Error('O CNPJ deve ter 14 dígitos.')),
+                    },
                 ]}
             >
-                <Input placeholder="Somente números, sem pontuação" maxLength={14} />
+                <Input placeholder="00.000.000/0000-00" maxLength={18} />
             </Form.Item>
 
             <Form.Item<Values>
