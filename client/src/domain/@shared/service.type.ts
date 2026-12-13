@@ -7,7 +7,7 @@ export namespace Service {
 
     export type ServerException = {
         statusCode: number,
-        error: {
+        error?: {
             type: string,
             description: string,
         },
