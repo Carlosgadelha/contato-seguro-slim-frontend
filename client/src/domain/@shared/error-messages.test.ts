@@ -6,6 +6,11 @@ describe('error-messages', () => {
     it('traduz falha de rede', () =>
         expect(translateServiceError(new TypeError('Failed to fetch'))).toBe('Não foi possível conectar ao servidor.'));
 
+    it('resposta que não é JSON (SyntaxError) é tratada como erro interno, não como falha de rede', () => {
+        expect(translateServiceError(new SyntaxError('Unexpected token <'))).toBe('Ocorreu um erro interno. Tente novamente mais tarde.');
+        expect(translateServiceError(new SyntaxError('Unexpected token <'), ({ statusCode }) => statusCode === 500 ? 'Falha ao salvar' : null)).toBe('Falha ao salvar');
+    });
+
     it('usa makeMessage quando ele responde', () =>
         expect(translateServiceError({ statusCode: 409, error: { type: 'CONFLICT', description: 'x' } }, () => 'Custom')).toBe('Custom'));
 

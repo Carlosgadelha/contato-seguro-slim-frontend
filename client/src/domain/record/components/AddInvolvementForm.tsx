@@ -32,15 +32,18 @@ export function AddInvolvementForm({ recordId, involvements, onCreated }: Props)
     const handleFinish = async (values: Involvement.Body) => {
         setIsSending(true);
 
-        const response = await createInvolvement(recordId, values);
+        try {
+            const response = await createInvolvement(recordId, values);
 
-        setIsSending(false);
+            if (hasServiceError(response))
+                return handleServiceError(app, response, makeCreateInvolvementMessage);
 
-        if (hasServiceError(response))
-            return handleServiceError(app, response, makeCreateInvolvementMessage);
-
-        form.resetFields();
-        await onCreated();
+            form.resetFields();
+            // Só libera o botão após recarregar a lista, para o seletor já bloquear a pessoa vinculada.
+            await onCreated();
+        } finally {
+            setIsSending(false);
+        }
     };
 
     return (

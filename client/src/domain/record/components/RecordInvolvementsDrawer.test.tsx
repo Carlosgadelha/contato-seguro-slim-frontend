@@ -114,6 +114,26 @@ describe('RecordInvolvementsDrawer', () => {
         await waitFor(() => expect(listInvolvements).toHaveBeenCalledTimes(2));
     });
 
+    it('mantém "Vincular" em carregamento até a lista recarregar', async () => {
+        const user = userEvent.setup();
+        mockList([], true);
+        vi.mocked(createInvolvement).mockResolvedValue({ statusCode: 201, data: { involvement: involvement() } } as never);
+        renderDrawer();
+
+        await screen.findByText('Anônimo');
+        vi.mocked(listInvolvements).mockReturnValue(new Promise(() => {}) as never);
+        const [personSelect, typeSelect] = screen.getAllByRole('combobox');
+
+        await user.click(personSelect);
+        await user.click(await screen.findByText('Ana — 529.982.247-25'));
+        await user.click(typeSelect);
+        await user.click(await screen.findByText('Testemunha'));
+        await user.click(screen.getByRole('button', { name: /Vincular/ }));
+
+        await waitFor(() => expect(listInvolvements).toHaveBeenCalledTimes(2));
+        expect(screen.getByRole('button', { name: /Vincular/ })).toHaveClass('ant-btn-loading');
+    });
+
     it('filtra o seletor de pessoa por CPF só com dígitos', async () => {
         const user = userEvent.setup();
         mockList([], true);

@@ -59,4 +59,15 @@ describe('PersonFields', () => {
 
         expect(input).toHaveValue('529.982.247-25');
     });
+
+    it('não perde dígitos ao colar CPF com espaços', async () => {
+        const user = userEvent.setup();
+        renderWithApp(<Harness />);
+
+        const input = screen.getByPlaceholderText('000.000.000-00');
+        await user.click(input);
+        await user.paste(' 529.982.247-25 ');
+
+        expect(input).toHaveValue('529.982.247-25');
+    });
 });

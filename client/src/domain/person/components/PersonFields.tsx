@@ -48,7 +48,7 @@ export function PersonFields({ originalCpf }: Props) {
                     },
                 ]}
             >
-                <Input placeholder="000.000.000-00" maxLength={14} />
+                <Input placeholder="000.000.000-00" />
             </Form.Item>
 
             <Form.Item<PersonFormValues>

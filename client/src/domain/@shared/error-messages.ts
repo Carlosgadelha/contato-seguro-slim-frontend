@@ -49,8 +49,14 @@ export function translateValidationMessage(description?: string): string {
 
 /** Nunca devolve texto cru da API: apenas mensagens em pt-BR. */
 export function translateServiceError(response: Service.ExceptionResponse, makeMessage?: MakeMessage): string {
-    if (response instanceof Error)
-        return NETWORK_ERROR_MESSAGE;
+    // `fetch` falhou (TypeError): sem conexão. Corpo que não é JSON (SyntaxError,
+    // ex.: HTML de proxy ou fatal error do PHP) é tratado como erro interno.
+    if (response instanceof Error) {
+        if (!(response instanceof SyntaxError))
+            return NETWORK_ERROR_MESSAGE;
+
+        response = { statusCode: 500 };
+    }
 
     if (makeMessage !== undefined) {
         const custom = makeMessage(response);

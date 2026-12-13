@@ -35,7 +35,7 @@ export function CompanyFields() {
                     },
                 ]}
             >
-                <Input placeholder="00.000.000/0000-00" maxLength={18} />
+                <Input placeholder="00.000.000/0000-00" />
             </Form.Item>
 
             <Form.Item<Values>

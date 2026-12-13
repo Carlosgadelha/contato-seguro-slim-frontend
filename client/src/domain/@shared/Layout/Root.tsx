@@ -19,12 +19,10 @@ export function Root({ sider, content }: Props) {
     const [collapsed, setCollapsed] = useState(false);
     const [isMobile, setIsMobile] = useState(false);
 
-    // Ao atingir o breakpoint, o menu é recolhido automaticamente.
+    // Ao atingir o breakpoint, o menu é recolhido; ao voltar para o desktop, é reaberto.
     const handleBreakpoint = (broken: boolean) => {
         setIsMobile(broken);
-
-        if (broken)
-            setCollapsed(true);
+        setCollapsed(broken);
     };
 
     // No mobile, o menu é recolhido após escolher um item.

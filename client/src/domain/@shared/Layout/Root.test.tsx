@@ -53,4 +53,25 @@ describe('Root', () => {
         fireEvent.click(screen.getByText('navegar'));
         expect(screen.getByTestId('collapsed')).toHaveTextContent('true');
     });
+
+    it('reabre o menu ao voltar para a largura de desktop', () => {
+        renderWithApp(
+            <Root
+                content={() => null}
+                sider={props => (
+                    <div>
+                        <button onClick={() => props.onBreakpoint(true)}>quebrar</button>
+                        <button onClick={() => props.onBreakpoint(false)}>desktop</button>
+                        <span data-testid="collapsed">{String(props.collapsed)}</span>
+                    </div>
+                )}
+            />,
+        );
+
+        fireEvent.click(screen.getByText('quebrar'));
+        expect(screen.getByTestId('collapsed')).toHaveTextContent('true');
+
+        fireEvent.click(screen.getByText('desktop'));
+        expect(screen.getByTestId('collapsed')).toHaveTextContent('false');
+    });
 });

@@ -17,7 +17,11 @@ export function Sider({ collapsed, onCollapse, isMobile, onBreakpoint, onNavigat
             onBreakpoint={onBreakpoint}
             collapsed={collapsed}
             onCollapse={onCollapse}
-            style={{ background: token.colorBgContainer }}
+            // No mobile, o menu aberto sobrepõe o conteúdo em vez de empurrá-lo.
+            style={{
+                background: token.colorBgContainer,
+                ...(isMobile && { position: 'fixed', insetBlock: 0, insetInlineStart: 0, zIndex: 1000 }),
+            }}
         >
             <AntdMenu
                 mode="inline"
