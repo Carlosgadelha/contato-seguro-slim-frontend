@@ -16,9 +16,11 @@ import { AddInvolvementForm } from './AddInvolvementForm';
 type Props = {
     record: Record.Model;
     onClose: () => void;
+    /** Chamado após vincular ou remover um envolvido com sucesso. */
+    onChange?: () => void;
 };
 
-export function RecordInvolvementsDrawer({ record, onClose }: Props) {
+export function RecordInvolvementsDrawer({ record, onClose, onChange }: Props) {
     const [removingId, setRemovingId] = useState<Involvement.Model['id'] | null>(null);
 
     const { data, isLoading, hasError, refetch } = useRecordInvolvements(record.id);
@@ -38,6 +40,12 @@ export function RecordInvolvementsDrawer({ record, onClose }: Props) {
         if (hasServiceError(response))
             return handleServiceError(app, response);
 
+        onChange?.();
+        await refetch();
+    };
+
+    const handleCreated = async () => {
+        onChange?.();
         await refetch();
     };
 
@@ -107,7 +115,7 @@ export function RecordInvolvementsDrawer({ record, onClose }: Props) {
                         <AddInvolvementForm
                             recordId={record.id}
                             involvements={involvements}
-                            onCreated={refetch}
+                            onCreated={handleCreated}
                         />
 
                         <Table

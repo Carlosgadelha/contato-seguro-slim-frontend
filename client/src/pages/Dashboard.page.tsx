@@ -1,17 +1,41 @@
-import { Alert, Col, Row, Typography } from 'antd';
+import { useRef, useState } from 'react';
 
+import { Alert, Button, Col, Flex, Row, Typography } from 'antd';
+
+import { BgColorsOutlined } from '@ant-design/icons';
+import { useAppearanceContext } from '@domain/@shared/appearance/Appearance.context';
+import { Show } from '@domain/@shared/Show';
 import { AnonymityCard } from '@domain/dashboard/components/AnonymityCard';
 import { KpiCard } from '@domain/dashboard/components/KpiCard';
 import { RecentRecordsCard } from '@domain/dashboard/components/RecentRecordsCard';
 import { StatusDistributionCard } from '@domain/dashboard/components/StatusDistributionCard';
 import { loadCompaniesCount, loadPeopleCount, loadRecords } from '@domain/dashboard/dashboard.loaders';
 import { useAsyncBlock } from '@domain/dashboard/hooks/useAsyncBlock';
+import { PeopleContextProvider } from '@domain/person/People.context';
+import { RecordInvolvementsDrawer } from '@domain/record/components/RecordInvolvementsDrawer';
+import type { Record } from '@domain/record/record.type';
 
 export function Dashboard() {
     // Cada bloco carrega sozinho; os blocos de relatos compartilham uma única requisição.
     const records = useAsyncBlock(loadRecords, []);
     const companies = useAsyncBlock(loadCompaniesCount, []);
     const people = useAsyncBlock(loadPeopleCount, []);
+
+    const { openDrawer: openAppearanceDrawer } = useAppearanceContext();
+
+    // Atalho para os envolvidos de um relato recente. Se algo mudar no painel,
+    // os blocos de relatos (inclusive o anonimato) recarregam ao fechá-lo.
+    const [involvementsRecord, setInvolvementsRecord] = useState<Record.Model | null>(null);
+    const hasInvolvementChangesRef = useRef(false);
+
+    const handleCloseInvolvements = () => {
+        setInvolvementsRecord(null);
+
+        if (hasInvolvementChangesRef.current) {
+            hasInvolvementChangesRef.current = false;
+            records.reload();
+        }
+    };
 
     const recordsProps = {
         records: records.data,
@@ -22,7 +46,13 @@ export function Dashboard() {
 
     return (
         <>
-            <Typography.Title level={3}>Bem-vindo(a) ao Contato Seguro Slim!</Typography.Title>
+            <Flex justify="space-between" align="center" wrap gap={8}>
+                <Typography.Title level={3}>Bem-vindo(a) ao Contato Seguro Slim!</Typography.Title>
+
+                <Button icon={<BgColorsOutlined />} onClick={openAppearanceDrawer}>
+                    Aparência e acessibilidade
+                </Button>
+            </Flex>
 
             <Alert
                 type="warning"
@@ -74,9 +104,23 @@ export function Dashboard() {
                     />
                 </Col>
                 <Col xs={24}>
-                    <RecentRecordsCard {...recordsProps} />
+                    <RecentRecordsCard {...recordsProps} onOpenInvolvements={setInvolvementsRecord} />
                 </Col>
             </Row>
+
+            <Show when={involvementsRecord !== null}>
+                {involvementsRecord && (
+                    <PeopleContextProvider>
+                        {() => (
+                            <RecordInvolvementsDrawer
+                                record={involvementsRecord}
+                                onChange={() => { hasInvolvementChangesRef.current = true; }}
+                                onClose={handleCloseInvolvements}
+                            />
+                        )}
+                    </PeopleContextProvider>
+                )}
+            </Show>
         </>
     );
 }
