@@ -1,6 +1,11 @@
 import { type ReactNode, useState } from 'react';
 
-import { Layout as AntdLayout, type SiderProps as AntdSiderProps } from 'antd';
+import { Button, Layout as AntdLayout, type SiderProps as AntdSiderProps, Typography } from 'antd';
+
+import { CloseOutlined, MenuOutlined } from '@ant-design/icons';
+
+/** Altura do cabeçalho mobile; o menu aberto começa logo abaixo dele. */
+export const MOBILE_HEADER_HEIGHT = 56;
 
 export type RenderSiderProps = {
     collapsed: NonNullable<AntdSiderProps['collapsed']>,
@@ -32,16 +37,44 @@ export function Root({ sider, content }: Props) {
     };
 
     return (
-        <AntdLayout style={{ minHeight: '100vh' }} hasSider>
-            {sider({
-                collapsed,
-                onCollapse: value => setCollapsed(value),
-                isMobile,
-                onBreakpoint: handleBreakpoint,
-                onNavigate: handleNavigate,
-            })}
+        <AntdLayout style={{ minHeight: '100vh' }}>
+            {/* No mobile, o botão do menu fica no topo, no fluxo normal (sem aba flutuante sobre o conteúdo). */}
+            {isMobile && (
+                <AntdLayout.Header
+                    style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 8,
+                        height: MOBILE_HEADER_HEIGHT,
+                        lineHeight: `${MOBILE_HEADER_HEIGHT}px`,
+                        paddingInline: 8,
+                    }}
+                >
+                    <Button
+                        type="text"
+                        aria-label={collapsed ? 'Abrir menu' : 'Fechar menu'}
+                        aria-expanded={!collapsed}
+                        icon={collapsed ? <MenuOutlined /> : <CloseOutlined />}
+                        onClick={() => setCollapsed(value => !value)}
+                        style={{ color: '#fff' }}
+                    />
+                    <Typography.Text strong style={{ color: '#fff' }}>
+                        Contato Seguro Slim
+                    </Typography.Text>
+                </AntdLayout.Header>
+            )}
 
-            {content()}
+            <AntdLayout hasSider>
+                {sider({
+                    collapsed,
+                    onCollapse: value => setCollapsed(value),
+                    isMobile,
+                    onBreakpoint: handleBreakpoint,
+                    onNavigate: handleNavigate,
+                })}
+
+                {content()}
+            </AntdLayout>
         </AntdLayout>
     );
 }

@@ -1,7 +1,7 @@
 import { Menu as AntdMenu, type MenuProps, theme } from 'antd';
 import AntdSider from 'antd/es/layout/Sider';
 
-import type { RenderSiderProps } from './Root';
+import { MOBILE_HEADER_HEIGHT, type RenderSiderProps } from './Root';
 
 type SiderProps = RenderSiderProps & Pick<MenuProps, 'items' | 'defaultSelectedKeys'>;
 
@@ -12,15 +12,23 @@ export function Sider({ collapsed, onCollapse, isMobile, onBreakpoint, onNavigat
         <AntdSider
             width={200}
             collapsible
+            // No mobile, o botão do cabeçalho substitui a aba flutuante do antd.
+            trigger={isMobile ? null : undefined}
             breakpoint="md"
             collapsedWidth={isMobile ? 0 : 80}
             onBreakpoint={onBreakpoint}
             collapsed={collapsed}
             onCollapse={onCollapse}
-            // No mobile, o menu aberto sobrepõe o conteúdo em vez de empurrá-lo.
+            // No mobile, o menu aberto abre abaixo do cabeçalho, sobre o conteúdo, sem empurrá-lo.
             style={{
                 background: token.colorBgContainer,
-                ...(isMobile && { position: 'fixed', insetBlock: 0, insetInlineStart: 0, zIndex: 1000 }),
+                ...(isMobile && {
+                    position: 'fixed',
+                    top: MOBILE_HEADER_HEIGHT,
+                    bottom: 0,
+                    insetInlineStart: 0,
+                    zIndex: 1000,
+                }),
             }}
         >
             <AntdMenu

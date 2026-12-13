@@ -74,4 +74,28 @@ describe('Root', () => {
         fireEvent.click(screen.getByText('desktop'));
         expect(screen.getByTestId('collapsed')).toHaveTextContent('false');
     });
+
+    it('no mobile, mostra o botão do menu no topo da página, que abre e fecha o menu', () => {
+        renderWithApp(
+            <Root
+                content={() => null}
+                sider={props => (
+                    <div>
+                        <button onClick={() => props.onBreakpoint(true)}>quebrar</button>
+                        <span data-testid="collapsed">{String(props.collapsed)}</span>
+                    </div>
+                )}
+            />,
+        );
+
+        // Desktop: sem cabeçalho.
+        expect(screen.queryByRole('button', { name: 'Abrir menu' })).not.toBeInTheDocument();
+
+        fireEvent.click(screen.getByText('quebrar'));
+        fireEvent.click(screen.getByRole('button', { name: 'Abrir menu' }));
+        expect(screen.getByTestId('collapsed')).toHaveTextContent('false');
+
+        fireEvent.click(screen.getByRole('button', { name: 'Fechar menu' }));
+        expect(screen.getByTestId('collapsed')).toHaveTextContent('true');
+    });
 });
