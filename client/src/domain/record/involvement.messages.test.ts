@@ -15,7 +15,7 @@ describe('makeCreateInvolvementMessage', () => {
 
     it('trata erro 500 como vínculo removido', () => {
         expect(makeCreateInvolvementMessage(ex(500)))
-            .toBe('Esta pessoa já foi vinculada e removida deste relato e não pode ser vinculada novamente.');
+            .toBe('Não foi possível vincular. Se esta pessoa já foi vinculada e removida deste relato, ela não pode ser vinculada novamente.');
     });
 
     it('retorna null para outros erros', () => {

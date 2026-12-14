@@ -6,7 +6,7 @@ export const makePersonSaveMessage: MakeMessage = response => {
         return 'Já existe uma pessoa cadastrada com este CPF.';
 
     if (response.statusCode === 500)
-        return 'Este CPF pertence a um cadastro removido e não pode ser reutilizado.';
+        return 'Não foi possível salvar. Se este CPF pertenceu a um cadastro removido, ele não pode ser reutilizado.';
 
     return null;
 };

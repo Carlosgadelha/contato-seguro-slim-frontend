@@ -198,10 +198,10 @@ No drawer de Envolvidos de um relato com pessoa já vinculada, abri o seletor "P
 2. A pessoa some da tabela. Volte ao formulário e tente vinculá-la de novo (ela volta habilitada no seletor, pois o vínculo antigo foi removido), escolhendo qualquer tipo.
 3. (Alternativa, via Insomnia) refaça o `POST` do vínculo diretamente na API para confirmar o `500` bruto.
 
-**Resultado esperado:** a UI exibe a mensagem "Esta pessoa já foi vinculada e removida deste relato e não pode ser vinculada novamente." (e nunca o texto cru da API ou SQL). O botão "Não" do popconfirm cancela a remoção.
+**Resultado esperado:** a UI exibe a mensagem "Não foi possível vincular. Se esta pessoa já foi vinculada e removida deste relato, ela não pode ser vinculada novamente." (e nunca o texto cru da API ou SQL). O botão "Não" do popconfirm cancela a remoção.
 
 **Resultado obtido:**
-Removi o vínculo de "José Araújo" no drawer de Envolvidos confirmando o popconfirm (após validar que "Não" cancela a remoção). Em seguida, selecionei novamente "José Araújo — 111.444.777-35" com o tipo "Relatante" e tentei vincular. A interface bloqueou a operação exibindo a notificação amigável "Esta pessoa já foi vinculada e removida deste relato e não pode ser vinculada novamente.", sem expor qualquer erro técnico ou SQL da API.
+Removi o vínculo de "José Araújo" no drawer de Envolvidos confirmando o popconfirm (após validar que "Não" cancela a remoção). Em seguida, selecionei novamente "José Araújo — 111.444.777-35" com o tipo "Relatante" e tentei vincular. A interface bloqueou a operação exibindo a notificação amigável "Não foi possível vincular. Se esta pessoa já foi vinculada e removida deste relato, ela não pode ser vinculada novamente.", sem expor qualquer erro técnico ou SQL da API.
 
 **Captura:**
 ![Cenário 10](docs/screenshots/cenario-10-revincular-500.png)
@@ -216,10 +216,10 @@ Removi o vínculo de "José Araújo" no drawer de Envolvidos confirmando o popco
 2. Exclua-a pelo ícone **Excluir** (popconfirm "Excluir empresa"), confirmando com **Sim**.
 3. Clique em **Cadastrar** e tente cadastrar outra empresa com o mesmo CNPJ `33.333.333/0001-33`.
 
-**Resultado esperado:** mensagem "Este CNPJ pertence a uma empresa removida e não pode ser reutilizado." Para um CNPJ de empresa ativa, a mensagem é "Já existe uma empresa cadastrada com este CNPJ."
+**Resultado esperado:** mensagem "Não foi possível salvar. Se este CNPJ pertenceu a uma empresa removida, ele não pode ser reutilizado." Para um CNPJ de empresa ativa, a mensagem é "Já existe uma empresa cadastrada com este CNPJ."
 
 **Resultado obtido:**
-Cadastrei uma empresa com o CNPJ 33.333.333/0001-33, excluí-a na tabela de empresas e tentei cadastrar outra empresa ("Alfa Ltda") com o mesmo CNPJ. O sistema exibiu a mensagem "Este CNPJ pertence a uma empresa removida e não pode ser reutilizado." e bloqueou o cadastro, mantendo server/ inalterado.
+Cadastrei uma empresa com o CNPJ 33.333.333/0001-33, excluí-a na tabela de empresas e tentei cadastrar outra empresa ("Alfa Ltda") com o mesmo CNPJ. O sistema exibiu a mensagem "Não foi possível salvar. Se este CNPJ pertenceu a uma empresa removida, ele não pode ser reutilizado." e bloqueou o cadastro, mantendo server/ inalterado.
 
 **Captura:**
 ![Cenário 11](docs/screenshots/cenario-11-cnpj-empresa-removida.png)

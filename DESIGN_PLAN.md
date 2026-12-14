@@ -82,6 +82,8 @@ Mesmo sem exclusão na interface, o painel de envolvidos trata `person: null` de
 
 A mensagem exibida é decidida pela combinação **operação + `statusCode`**, e não pela busca de trechos como `Duplicate entry` na descrição. Assim a tradução continua correta mesmo que o servidor desligue os detalhes de erro. A única exceção é o `422`, em que o texto em inglês é usado apenas para escolher qual mensagem em português exibir, nunca para ser mostrado.
 
+Consequência: um `500` em uma operação com duplicidade conhecida (CPF, CNPJ ou revinculação) não prova que a causa foi a duplicidade; o banco fora do ar também devolve `500`. Por isso essas mensagens dizem o que não foi feito e apontam a causa provável de forma condicional ("Se este CPF pertenceu a um cadastro removido..."), sem afirmar algo que pode ser falso.
+
 ## Arquitetura da solução (`client/`)
 
 A implementação segue a organização já usada em `company` e `record`, respeitando os domínios listados em `client/AGENTS.md` (`company`, `record`, `person`, `dashboard`):
@@ -125,12 +127,12 @@ A implementação segue a organização já usada em `company` e `record`, respe
      | Operação | Status | Mensagem (pt-BR) |
      | :--- | :--- | :--- |
      | Criar/editar pessoa | `409` | Já existe uma pessoa cadastrada com este CPF. |
-     | Criar/editar pessoa | `500` | Este CPF pertence a um cadastro removido e não pode ser reutilizado. |
+     | Criar/editar pessoa | `500` | Não foi possível salvar. Se este CPF pertenceu a um cadastro removido, ele não pode ser reutilizado. |
      | Criar/editar empresa | `422` (CNPJ já cadastrado) | Já existe uma empresa cadastrada com este CNPJ. |
-     | Criar/editar empresa | `500` | Este CNPJ pertence a uma empresa removida e não pode ser reutilizado. |
+     | Criar/editar empresa | `500` | Não foi possível salvar. Se este CNPJ pertenceu a uma empresa removida, ele não pode ser reutilizado. |
      | Excluir empresa | `400` | Não é possível excluir uma empresa que possui relatos vinculados. |
      | Criar envolvimento | `409` | Esta pessoa já está vinculada a este relato. |
-     | Criar envolvimento | `500` | Esta pessoa já foi vinculada e removida deste relato e não pode ser vinculada novamente. |
+     | Criar envolvimento | `500` | Não foi possível vincular. Se esta pessoa já foi vinculada e removida deste relato, ela não pode ser vinculada novamente. |
      | Qualquer operação | `404` | O registro não foi encontrado. Ele pode ter sido removido. |
      | Qualquer operação | `422` (outros) | Tradução do campo correspondente (ex.: "E-mail inválido."); se desconhecido, "Verifique os dados informados." |
      | Qualquer operação | `500` (outros) | Ocorreu um erro interno. Tente novamente mais tarde. |
