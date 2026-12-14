@@ -4,7 +4,7 @@ Este documento reúne os 15 cenários de verificação manual da etapa de front-
 
 ## Ambiente
 
-- Front-end: https://localhost:5100 (aceite o certificado autoassinado).
+- Front-end: https://localhost:5100. O navegador exibirá um aviso de certificado inválido porque o Vite usa um certificado autoassinado para desenvolvimento local; clique em **Avançado → Continuar para localhost** para prosseguir.
 - API: http://localhost:8080.
 - Menu lateral: Dashboard, Empresas, Pessoas, Relatos (rotas `/`, `/companies`, `/people`, `/records`).
 - Dados iniciais (seed de desenvolvimento): empresas "Vega Soluções S.A." (CNPJ `11.111.111/0001-91`) e "Rigel Serviços Ltda." (`22.222.222/0001-00`); três relatos; pessoas Ana Silva, Bruno Costa e Carla Mendes. Os CPFs do seed (por exemplo `123.456.789-01`) **não** têm dígitos verificadores válidos; mesmo assim, ao editar uma pessoa do seed, o CPF original é aceito se não for alterado (só um CPF novo passa pela validação completa).
@@ -299,6 +299,31 @@ Em `/companies`, a coluna **CNPJ** exibiu os valores formatados no padrão `00.0
 
 **Captura:**
 ![Cenário 15](docs/screenshots/cenario-15-mascara-cnpj.png)
+---
+
+### Observação: falha ao rodar migrations/seeds logo após subir os containers
+
+Ao executar todos os passos de instalação em sequência, com o volume do banco recém-criado, o `phinx:seed` falhou com `SQLSTATE[HY000] [2002] Connection refused`.
+
+**Causa:** na primeira inicialização, o MySQL leva de 20 a 40 segundos para aceitar conexões. O `depends_on` do serviço `api` garante apenas que o container do banco foi **iniciado**, não que está **pronto**.
+
+**Contorno utilizado:** aguardar o log `ready for connections` antes de rodar migrations e seeds:
+
+```bash
+docker compose logs -f database
+```
+
+**Correção sugerida (não aplicada, para manter o ambiente e o `server/` intactos):** adicionar um `healthcheck` ao serviço `database` e `condition: service_healthy` no `depends_on` da `api`:
+
+```yaml
+database:
+  healthcheck:
+    test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+    interval: 5s
+    retries: 30
+    start_period: 20s
+```
+
 ---
 
 ## Testes automatizados
