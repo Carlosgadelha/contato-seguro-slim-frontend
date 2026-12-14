@@ -1,6 +1,6 @@
 # Roteiro de evidências de testes manuais
 
-Este documento reúne os 15 cenários de verificação manual da etapa de front-end (pessoas, envolvimentos e dashboard). Cada cenário tem os campos **O que foi testado**, **Passos**, **Resultado esperado**, **Resultado obtido** e **Captura**. Os dois últimos ficam em branco para serem preenchidos por quem executar o roteiro no navegador.
+Este documento reúne os 16 cenários de verificação manual da etapa de front-end (pessoas, envolvimentos e dashboard). Cada cenário tem os campos **O que foi testado**, **Passos**, **Resultado esperado**, **Resultado obtido** e **Captura**.
 
 ## Ambiente
 
@@ -201,7 +201,7 @@ No drawer de Envolvidos de um relato com pessoa já vinculada, abri o seletor "P
 **Resultado esperado:** a UI exibe a mensagem "Não foi possível vincular. Se esta pessoa já foi vinculada e removida deste relato, ela não pode ser vinculada novamente." (e nunca o texto cru da API ou SQL). O botão "Não" do popconfirm cancela a remoção.
 
 **Resultado obtido:**
-Removi o vínculo de "José Araújo" no drawer de Envolvidos confirmando o popconfirm (após validar que "Não" cancela a remoção). Em seguida, selecionei novamente "José Araújo — 111.444.777-35" com o tipo "Relatante" e tentei vincular. A interface bloqueou a operação exibindo a notificação amigável "Não foi possível vincular. Se esta pessoa já foi vinculada e removida deste relato, ela não pode ser vinculada novamente.", sem expor qualquer erro técnico ou SQL da API.
+No relato #1, removi o vínculo de "Bruno Costa" no drawer de Envolvidos confirmando o popconfirm (após validar que "Não" cancela a remoção). Em seguida, selecionei novamente "Bruno Costa — 987.654.321-00" com o tipo "Testemunha" e tentei vincular. A interface bloqueou a operação exibindo a notificação amigável "Não foi possível vincular. Se esta pessoa já foi vinculada e removida deste relato, ela não pode ser vinculada novamente.", sem expor qualquer erro técnico ou SQL da API.
 
 **Captura:**
 ![Cenário 10](docs/screenshots/cenario-10-revincular-500.png)
@@ -301,6 +301,25 @@ Em `/companies`, a coluna **CNPJ** exibiu os valores formatados no padrão `00.0
 ![Cenário 15](docs/screenshots/cenario-15-mascara-cnpj.png)
 ---
 
+## Cenário 16: Coluna de anonimato na tabela de relatos
+
+**O que foi testado:** exibição do selo Anônimo/Identificado de cada relato direto na tabela, sem abrir o painel de envolvidos (história de usuário 3 do Épico 2).
+
+**Passos:**
+1. Abra `/records` (menu "Relatos") e observe a coluna **Anonimato** enquanto a página carrega.
+2. Compare o selo de um relato com o do painel "Envolvidos" desse mesmo relato.
+3. No painel, vincule uma pessoa como **Relatante** a um relato marcado como "Anônimo" e feche o painel.
+4. Observe novamente a coluna **Anonimato** desse relato.
+
+**Resultado esperado:** durante o carregamento cada célula mostra um indicador de carregamento; em seguida, cada relato exibe "Anônimo" (amarelo) ou "Identificado" (azul), igual ao selo do painel. Após vincular o relatante, a célula do relato passa para "Identificado" sem recarregar a página.
+
+**Resultado obtido:**
+A coluna "Anonimato" apareceu na tabela de `/records` e exibiu o selo de cada relato igual ao do painel de envolvidos: "Identificado" nos relatos #1 e #2 e "Anônimo" no relato #3. Ao alterar os envolvidos de um relato pelo painel, a célula desse relato foi atualizada sem recarregar a página.
+
+**Captura:**
+![Cenário 16](docs/screenshots/cenario-16-coluna-anonimato.png)
+---
+
 ### Observação: falha ao rodar migrations/seeds logo após subir os containers
 
 Ao executar todos os passos de instalação em sequência, com o volume do banco recém-criado, o `phinx:seed` falhou com `SQLSTATE[HY000] [2002] Connection refused`.
@@ -332,7 +351,7 @@ Executados em `client/` (Node 22, `source ~/.nvm/nvm.sh && nvm use 22`):
 
 | Comando | Resultado observado |
 | --- | --- |
-| `npm test` | 23 arquivos de teste, 94 testes, todos passando |
+| `npm test` | 32 arquivos de teste, 137 testes, todos passando |
 | `npm run build` | build concluído com sucesso (apenas o aviso padrão do Vite sobre chunk maior que 500 kB) |
 | `npm run lint` | 0 erros e 0 avisos |
 
