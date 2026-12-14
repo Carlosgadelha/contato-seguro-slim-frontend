@@ -2,6 +2,7 @@ import type { TableColumnsType } from 'antd';
 
 import type { Company } from '@domain/company/company.type';
 
+import { RecordAnonymityCell } from './components/RecordAnonymityCell';
 import { RecordsActionsCell } from './components/RecordsActionsCell';
 import { RECORD_STATUS_LABELS } from './record.labels';
 import type { Record } from './record.type';
@@ -29,6 +30,10 @@ export const RECORD_COLUMNS: TableColumnsType<Record.Model> = [
         title: 'Status',
         dataIndex: 'status',
         render: value => RECORD_STATUS_LABELS[value as Record.Status] ?? value,
+    },
+    {
+        title: 'Anonimato',
+        render: (_, record) => <RecordAnonymityCell recordId={record.id} />,
     },
     {
         render: (_, record) => <RecordsActionsCell record={record} />,

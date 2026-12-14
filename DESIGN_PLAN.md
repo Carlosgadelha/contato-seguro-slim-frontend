@@ -105,6 +105,7 @@ A implementação segue a organização já usada em `company` e `record`, respe
 2. **Vínculo de Envolvidos e Anonimato (`/records`):**
    - A tabela de relatos ganha a coluna **Empresa** (usando o `company` que a API já envia; o tipo `Record.Model` é ajustado) e um botão para abrir o painel de envolvidos.
    - O painel destaca no topo se o relato é **Anônimo** ou **Identificado** com base no `is_anonymous` retornado pela API.
+   - A tabela de relatos ganha a coluna **Anonimato**, com o mesmo selo, para que o comitê veja a situação de todos os relatos sem abrir o painel de cada um (história de usuário 3). Como a listagem não traz `is_anonymous`, cada relato é consultado com no máximo 5 requisições simultâneas (mesma estratégia da decisão D2); uma falha afeta só a célula daquele relato, e o selo é atualizado ao vincular ou remover um envolvido.
    - Os tipos de envolvimento são exibidos em português: Relatante, Testemunha, Vítima e Denunciado.
    - O seletor de pessoas permite busca por nome ou CPF. Pessoas já vinculadas ficam desabilitadas para evitar o `409` antes mesmo da requisição. **Limitação conhecida:** vínculos removidos não aparecem na listagem da API, então a pessoa volta a ficar habilitada e a tentativa de revinculação só pode ser tratada após o `500`, com mensagem clara.
    - Após adicionar ou remover qualquer envolvido, a lista é recarregada (`GET /records/{id}/involvements`) para atualizar os dados da pessoa e o selo de anonimato imediatamente.

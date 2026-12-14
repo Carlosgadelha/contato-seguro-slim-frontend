@@ -16,6 +16,7 @@ import { handleServiceError, hasServiceError } from '@domain/@shared/service.hel
 import { UnknownContextError } from '@domain/@shared/unknown-context-error';
 
 import { listRecords } from './api/list-records.service';
+import { type AnonymityByRecordId, useRecordsAnonymity } from './hooks/useRecordsAnonymity';
 import type { Record } from './record.type';
 
 type Value = {
@@ -31,6 +32,9 @@ type Value = {
     isInvolvementsDrawerVisible: boolean;
     setIsInvolvementsDrawerVisible: Dispatch<SetStateAction<Value['isInvolvementsDrawerVisible']>>;
     fetchRecords: () => Promise<void>;
+    /** Anonimato de cada relato, consultado após a listagem. */
+    anonymityByRecordId: AnonymityByRecordId;
+    refreshAnonymity: (recordId: Record.Model['id']) => Promise<void>;
 };
 
 type Props = { children: (value: Value) => ReactNode };
@@ -66,6 +70,8 @@ export function RecordsContextProvider({ children }: Props) {
         fetchRecords();
     }, [fetchRecords]);
 
+    const { anonymityByRecordId, refreshAnonymity } = useRecordsAnonymity(records);
+
     const record = useMemo(() => {
         if (!recordId) return null;
 
@@ -90,6 +96,8 @@ export function RecordsContextProvider({ children }: Props) {
         isInvolvementsDrawerVisible,
         setIsInvolvementsDrawerVisible,
         fetchRecords,
+        anonymityByRecordId,
+        refreshAnonymity,
     };
 
     return (

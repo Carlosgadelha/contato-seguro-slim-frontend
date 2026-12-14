@@ -1,11 +1,10 @@
 import { unwrapServiceResponse } from '@domain/@shared/error-messages';
+import { mapWithConcurrency } from '@domain/@shared/map-with-concurrency';
 import { listCompanies } from '@domain/company/api/list-companies.service';
 import { listPeople } from '@domain/person/api/list-people.service';
 import { listInvolvements } from '@domain/record/api/list-involvements.service';
 import { listRecords } from '@domain/record/api/list-records.service';
 import type { Record } from '@domain/record/record.type';
-
-import { mapWithConcurrency } from './map-with-concurrency';
 
 export const ANONYMITY_CONCURRENCY = 5;
 
