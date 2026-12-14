@@ -29,6 +29,7 @@ export function Records() {
                                 setIsInvolvementsDrawerVisible,
                                 record,
                                 setRecordId,
+                                refreshAnonymity,
                             }) => (
                                 <Fragment>
                                     <main>
@@ -64,6 +65,7 @@ export function Records() {
                                         {record && (
                                             <RecordInvolvementsDrawer
                                                 record={record}
+                                                onChange={() => refreshAnonymity(record.id)}
                                                 onClose={() => {
                                                     setIsInvolvementsDrawerVisible(false);
                                                     setRecordId(null);

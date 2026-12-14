@@ -15,7 +15,7 @@ describe('makePersonSaveMessage', () => {
 
     it('trata erro 500 como CPF de cadastro removido', () => {
         expect(makePersonSaveMessage(ex(500)))
-            .toBe('Este CPF pertence a um cadastro removido e não pode ser reutilizado.');
+            .toBe('Não foi possível salvar. Se este CPF pertenceu a um cadastro removido, ele não pode ser reutilizado.');
     });
 
     it('retorna null para outros erros (dicionário genérico)', () => {

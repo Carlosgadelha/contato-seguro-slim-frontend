@@ -15,7 +15,7 @@ describe('makeCompanySaveMessage', () => {
 
     it('trata erro 500 como CNPJ de empresa removida', () => {
         expect(makeCompanySaveMessage(ex(500, 'SQLSTATE...')))
-            .toBe('Este CNPJ pertence a uma empresa removida e não pode ser reutilizado.');
+            .toBe('Não foi possível salvar. Se este CNPJ pertenceu a uma empresa removida, ele não pode ser reutilizado.');
     });
 
     it('retorna null para outros erros (dicionário genérico)', () => {

@@ -6,7 +6,7 @@ export const makeCreateInvolvementMessage: MakeMessage = response => {
         return 'Esta pessoa já está vinculada a este relato.';
 
     if (response.statusCode === 500)
-        return 'Esta pessoa já foi vinculada e removida deste relato e não pode ser vinculada novamente.';
+        return 'Não foi possível vincular. Se esta pessoa já foi vinculada e removida deste relato, ela não pode ser vinculada novamente.';
 
     return null;
 };

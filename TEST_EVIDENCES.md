@@ -1,10 +1,10 @@
 # Roteiro de evidências de testes manuais
 
-Este documento reúne os 15 cenários de verificação manual da etapa de front-end (pessoas, envolvimentos e dashboard). Cada cenário tem os campos **O que foi testado**, **Passos**, **Resultado esperado**, **Resultado obtido** e **Captura**. Os dois últimos ficam em branco para serem preenchidos por quem executar o roteiro no navegador.
+Este documento reúne os 16 cenários de verificação manual da etapa de front-end (pessoas, envolvimentos e dashboard). Cada cenário tem os campos **O que foi testado**, **Passos**, **Resultado esperado**, **Resultado obtido** e **Captura**.
 
 ## Ambiente
 
-- Front-end: https://localhost:5100 (aceite o certificado autoassinado).
+- Front-end: https://localhost:5100. O navegador exibirá um aviso de certificado inválido porque o Vite usa um certificado autoassinado para desenvolvimento local; clique em **Avançado → Continuar para localhost** para prosseguir.
 - API: http://localhost:8080.
 - Menu lateral: Dashboard, Empresas, Pessoas, Relatos (rotas `/`, `/companies`, `/people`, `/records`).
 - Dados iniciais (seed de desenvolvimento): empresas "Vega Soluções S.A." (CNPJ `11.111.111/0001-91`) e "Rigel Serviços Ltda." (`22.222.222/0001-00`); três relatos; pessoas Ana Silva, Bruno Costa e Carla Mendes. Os CPFs do seed (por exemplo `123.456.789-01`) **não** têm dígitos verificadores válidos; mesmo assim, ao editar uma pessoa do seed, o CPF original é aceito se não for alterado (só um CPF novo passa pela validação completa).
@@ -198,10 +198,10 @@ No drawer de Envolvidos de um relato com pessoa já vinculada, abri o seletor "P
 2. A pessoa some da tabela. Volte ao formulário e tente vinculá-la de novo (ela volta habilitada no seletor, pois o vínculo antigo foi removido), escolhendo qualquer tipo.
 3. (Alternativa, via Insomnia) refaça o `POST` do vínculo diretamente na API para confirmar o `500` bruto.
 
-**Resultado esperado:** a UI exibe a mensagem "Esta pessoa já foi vinculada e removida deste relato e não pode ser vinculada novamente." (e nunca o texto cru da API ou SQL). O botão "Não" do popconfirm cancela a remoção.
+**Resultado esperado:** a UI exibe a mensagem "Não foi possível vincular. Se esta pessoa já foi vinculada e removida deste relato, ela não pode ser vinculada novamente." (e nunca o texto cru da API ou SQL). O botão "Não" do popconfirm cancela a remoção.
 
 **Resultado obtido:**
-Removi o vínculo de "José Araújo" no drawer de Envolvidos confirmando o popconfirm (após validar que "Não" cancela a remoção). Em seguida, selecionei novamente "José Araújo — 111.444.777-35" com o tipo "Relatante" e tentei vincular. A interface bloqueou a operação exibindo a notificação amigável "Esta pessoa já foi vinculada e removida deste relato e não pode ser vinculada novamente.", sem expor qualquer erro técnico ou SQL da API.
+No relato #1, removi o vínculo de "Bruno Costa" no drawer de Envolvidos confirmando o popconfirm (após validar que "Não" cancela a remoção). Em seguida, selecionei novamente "Bruno Costa — 987.654.321-00" com o tipo "Testemunha" e tentei vincular. A interface bloqueou a operação exibindo a notificação amigável "Não foi possível vincular. Se esta pessoa já foi vinculada e removida deste relato, ela não pode ser vinculada novamente.", sem expor qualquer erro técnico ou SQL da API.
 
 **Captura:**
 ![Cenário 10](docs/screenshots/cenario-10-revincular-500.png)
@@ -216,10 +216,10 @@ Removi o vínculo de "José Araújo" no drawer de Envolvidos confirmando o popco
 2. Exclua-a pelo ícone **Excluir** (popconfirm "Excluir empresa"), confirmando com **Sim**.
 3. Clique em **Cadastrar** e tente cadastrar outra empresa com o mesmo CNPJ `33.333.333/0001-33`.
 
-**Resultado esperado:** mensagem "Este CNPJ pertence a uma empresa removida e não pode ser reutilizado." Para um CNPJ de empresa ativa, a mensagem é "Já existe uma empresa cadastrada com este CNPJ."
+**Resultado esperado:** mensagem "Não foi possível salvar. Se este CNPJ pertenceu a uma empresa removida, ele não pode ser reutilizado." Para um CNPJ de empresa ativa, a mensagem é "Já existe uma empresa cadastrada com este CNPJ."
 
 **Resultado obtido:**
-Cadastrei uma empresa com o CNPJ 33.333.333/0001-33, excluí-a na tabela de empresas e tentei cadastrar outra empresa ("Alfa Ltda") com o mesmo CNPJ. O sistema exibiu a mensagem "Este CNPJ pertence a uma empresa removida e não pode ser reutilizado." e bloqueou o cadastro, mantendo server/ inalterado.
+Cadastrei uma empresa com o CNPJ 33.333.333/0001-33, excluí-a na tabela de empresas e tentei cadastrar outra empresa ("Alfa Ltda") com o mesmo CNPJ. O sistema exibiu a mensagem "Não foi possível salvar. Se este CNPJ pertenceu a uma empresa removida, ele não pode ser reutilizado." e bloqueou o cadastro, mantendo server/ inalterado.
 
 **Captura:**
 ![Cenário 11](docs/screenshots/cenario-11-cnpj-empresa-removida.png)
@@ -301,13 +301,57 @@ Em `/companies`, a coluna **CNPJ** exibiu os valores formatados no padrão `00.0
 ![Cenário 15](docs/screenshots/cenario-15-mascara-cnpj.png)
 ---
 
+## Cenário 16: Coluna de anonimato na tabela de relatos
+
+**O que foi testado:** exibição do selo Anônimo/Identificado de cada relato direto na tabela, sem abrir o painel de envolvidos (história de usuário 3 do Épico 2).
+
+**Passos:**
+1. Abra `/records` (menu "Relatos") e observe a coluna **Anonimato** enquanto a página carrega.
+2. Compare o selo de um relato com o do painel "Envolvidos" desse mesmo relato.
+3. No painel, vincule uma pessoa como **Relatante** a um relato marcado como "Anônimo" e feche o painel.
+4. Observe novamente a coluna **Anonimato** desse relato.
+
+**Resultado esperado:** durante o carregamento cada célula mostra um indicador de carregamento; em seguida, cada relato exibe "Anônimo" (amarelo) ou "Identificado" (azul), igual ao selo do painel. Após vincular o relatante, a célula do relato passa para "Identificado" sem recarregar a página.
+
+**Resultado obtido:**
+A coluna "Anonimato" apareceu na tabela de `/records` e exibiu o selo de cada relato igual ao do painel de envolvidos: "Identificado" nos relatos #1 e #2 e "Anônimo" no relato #3. Ao alterar os envolvidos de um relato pelo painel, a célula desse relato foi atualizada sem recarregar a página.
+
+**Captura:**
+![Cenário 16](docs/screenshots/cenario-16-coluna-anonimato.png)
+---
+
+### Observação: falha ao rodar migrations/seeds logo após subir os containers
+
+Ao executar todos os passos de instalação em sequência, com o volume do banco recém-criado, o `phinx:seed` falhou com `SQLSTATE[HY000] [2002] Connection refused`.
+
+**Causa:** na primeira inicialização, o MySQL leva de 20 a 40 segundos para aceitar conexões. O `depends_on` do serviço `api` garante apenas que o container do banco foi **iniciado**, não que está **pronto**.
+
+**Contorno utilizado:** aguardar o log `ready for connections` antes de rodar migrations e seeds:
+
+```bash
+docker compose logs -f database
+```
+
+**Correção sugerida (não aplicada, para manter o ambiente e o `server/` intactos):** adicionar um `healthcheck` ao serviço `database` e `condition: service_healthy` no `depends_on` da `api`:
+
+```yaml
+database:
+  healthcheck:
+    test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+    interval: 5s
+    retries: 30
+    start_period: 20s
+```
+
+---
+
 ## Testes automatizados
 
 Executados em `client/` (Node 22, `source ~/.nvm/nvm.sh && nvm use 22`):
 
 | Comando | Resultado observado |
 | --- | --- |
-| `npm test` | 23 arquivos de teste, 94 testes, todos passando |
+| `npm test` | 32 arquivos de teste, 137 testes, todos passando |
 | `npm run build` | build concluído com sucesso (apenas o aviso padrão do Vite sobre chunk maior que 500 kB) |
 | `npm run lint` | 0 erros e 0 avisos |
 

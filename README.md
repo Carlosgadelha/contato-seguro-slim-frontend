@@ -168,3 +168,31 @@ O repositório possui dois diretórios principais, sendo `server` para a **API R
 - Dayjs 1
 - React Router 7
 - Vite
+
+## Entrega 📦
+
+| Documento | Conteúdo |
+| :--- | :--- |
+| [DESIGN_PLAN.md](DESIGN_PLAN.md) | Entendimento do PRD, análise da API, decisões com alternativas, riscos e estratégia de validação |
+| [docs/superpowers/plans/](docs/superpowers/plans/) | Plano de implementação passo a passo |
+| [TEST_EVIDENCES.md](TEST_EVIDENCES.md) | Cenários validados manualmente, com passos, resultado esperado, resultado obtido e capturas de tela |
+
+### O que foi implementado
+
+- **Pessoas** (`/people`): cadastro, consulta com busca por nome ou CPF e edição, com máscara e validação de CPF e bloqueio de data de nascimento futura.
+- **Envolvimentos** (`/records`, botão "Envolvidos"): vínculo de pessoas aos relatos com o tipo de envolvimento e selo **Anônimo**/**Identificado**, também exibido na coluna **Anonimato** da tabela de relatos.
+- **Dashboard** (`/`, bônus): indicadores, distribuição por status, relatos recentes e proporção de anonimato, com carregamento independente por bloco.
+- **Melhorias gerais**: mensagens de erro em português sem expor detalhes técnicos da API, máscaras de CPF/CNPJ/datas, responsividade e painel de aparência e acessibilidade.
+
+Nenhum arquivo de `server/` foi alterado.
+
+### Verificações do cliente
+
+Com os containers em execução:
+
+```bash
+docker compose exec frontend pnpm run lint     # ESLint
+docker compose exec frontend pnpm run lint:tsc # checagem de tipos
+docker compose exec frontend pnpm test         # testes automatizados (Vitest + Testing Library)
+docker compose exec frontend pnpm run build    # build de produção
+```

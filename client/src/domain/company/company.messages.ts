@@ -8,7 +8,7 @@ export const makeCompanySaveMessage: MakeMessage = response => {
         return 'Já existe uma empresa cadastrada com este CNPJ.';
 
     if (response.statusCode === 500)
-        return 'Este CNPJ pertence a uma empresa removida e não pode ser reutilizado.';
+        return 'Não foi possível salvar. Se este CNPJ pertenceu a uma empresa removida, ele não pode ser reutilizado.';
 
     return null;
 };
